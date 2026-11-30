@@ -1,5 +1,5 @@
 import type { CaseStudy } from './cases';
-import cover from '@/assets/remy-v2/cover.svg';
+import cover from '@/assets/remy-v2/cover-approved.webp';
 import shot0 from '@/assets/remy-v2/focus-web.webp';
 import shot1 from '@/assets/remy-v2/focus-mobile.webp';
 import shot2 from '@/assets/remy-v2/inbox-web.webp';
