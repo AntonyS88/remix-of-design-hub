@@ -12,6 +12,12 @@ import workEnglishProgress from '@/assets/workenglish-v2/progress-web.webp';
 import workEnglishListening from '@/assets/workenglish-listening.webp';
 import workEnglishFeedback from '@/assets/workenglish-feedback.webp';
 import workEnglishPracticeMobile from '@/assets/workenglish-practice-mobile.webp';
+import weSprintMobile from '@/assets/workenglish-v2/sprint-mobile.webp';
+import weProgressMobile from '@/assets/workenglish-v2/progress-mobile.webp';
+import weExploreMobile from '@/assets/workenglish-v2/explore-mobile.webp';
+import wePhrasesMobile from '@/assets/workenglish-v2/phrases-mobile.webp';
+import wePracticeMobile from '@/assets/workenglish-v2/practice-mobile.webp';
+import weTodayMobile from '@/assets/workenglish-v2/today-mobile.webp';
 import aiVideoHero from '@/assets/ai-video-hero.webp';
 import aiVideoProblem from '@/assets/ai-video-problem.webp';
 import aiVideoResearch from '@/assets/ai-video-research.webp';
@@ -103,8 +109,8 @@ export const cases: CaseStudy[] = [
           { title: 'Следующие итерации', description: 'Дальнейшее развитие повторения и персонализации; синхронизация между устройствами, AI-обратная связь и разговорная практика остаются планами.' },
         ],
         tools: ['Product Design', 'UX', 'Design System', 'AI coding agents'],
-        gallery: [workEnglishListening, workEnglishFeedback, workEnglishPracticeMobile, workEnglishExplore, workEnglishReader, workEnglishProgress],
-        galleryCaptions: ['Аудирование связывает распознавание рабочей фразы с выбором ответа и управлением скоростью.', 'Обратная связь сразу показывает ответ, перевод и возможность прослушать пример.', 'Мобильный Sprint удерживает одну задачу и выбранный ответ в фокусе.', 'Explore помогает выбрать материал по интересующей теме и уровню.', 'Чтение объединяет профессиональный контекст, перевод и прослушивание.', 'Progress: недельная цель, результаты проверенных заданий и сигналы для повторения.'],
+        gallery: [workEnglishListening, workEnglishFeedback, workEnglishPracticeMobile, workEnglishExplore, workEnglishReader, workEnglishProgress, weSprintMobile, weProgressMobile, weExploreMobile, wePhrasesMobile, wePracticeMobile, weTodayMobile],
+        galleryCaptions: ['Аудирование связывает распознавание рабочей фразы с выбором ответа и управлением скоростью.', 'Обратная связь сразу показывает ответ, перевод и возможность прослушать пример.', 'Мобильный Sprint удерживает одну задачу и выбранный ответ в фокусе.', 'Explore помогает выбрать материал по интересующей теме и уровню.', 'Чтение объединяет профессиональный контекст, перевод и прослушивание.', 'Progress: недельная цель, результаты проверенных заданий и сигналы для повторения.', "Письменный Sprint: ответ на рабочую ситуацию с заданной английской фразой.", "Progress на телефоне: серия занятий, недельная цель и активность за последние семь дней.", "Explore на телефоне: материалы с уровнем, длительностью и тематикой.", "Библиотека фраз: сохранённые выражения, озвучивание и статус повторения.", "Practice: аудирование живой речи, быстрая практика, работа над ошибками и грамматика.", "Today: продолжение ежедневного Sprint и отдельной незавершённой практики."],
         galleryLayout: 'screens',
       },
       en: {
@@ -120,8 +126,8 @@ export const cases: CaseStudy[] = [
           { title: 'Next product iterations', description: 'Further improvements to review and personalisation; cross-device sync, AI feedback and speaking practice remain planned.' },
         ],
         tools: ['Product Design', 'UX', 'Design System', 'AI coding agents'],
-        gallery: [workEnglishListening, workEnglishFeedback, workEnglishPracticeMobile, workEnglishExplore, workEnglishReader, workEnglishProgress],
-        galleryCaptions: ['Listening combines recognition of a work phrase with answer choices and playback speed controls.', 'Feedback makes the answer, translation and audio example immediately available.', 'The mobile Sprint keeps one task and the selected answer in focus.', 'Explore helps learners choose material by topic and level.', 'Reading brings work-related content, translations and listening together.', 'Progress: weekly goal, verified exercise results and review signals.'],
+        gallery: [workEnglishListening, workEnglishFeedback, workEnglishPracticeMobile, workEnglishExplore, workEnglishReader, workEnglishProgress, weSprintMobile, weProgressMobile, weExploreMobile, wePhrasesMobile, wePracticeMobile, weTodayMobile],
+        galleryCaptions: ['Listening combines recognition of a work phrase with answer choices and playback speed controls.', 'Feedback makes the answer, translation and audio example immediately available.', 'The mobile Sprint keeps one task and the selected answer in focus.', 'Explore helps learners choose material by topic and level.', 'Reading brings work-related content, translations and listening together.', 'Progress: weekly goal, verified exercise results and review signals.', "Written Sprint: respond to a workplace situation using a target English phrase.", "Mobile Progress: practice streak, weekly goal and activity over the last seven days.", "Mobile Explore: materials with difficulty, duration and topic.", "Phrase library: saved expressions, audio playback and review status.", "Practice: natural speech, quick practice, error review and grammar.", "Today: resume the daily Sprint and a separate unfinished practice session."],
         galleryLayout: 'screens',
       },
     },

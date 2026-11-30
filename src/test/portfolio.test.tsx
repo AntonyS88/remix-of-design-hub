@@ -66,6 +66,17 @@ describe('portfolio case journeys', () => {
     expect(screen.getByText(/создавать привычки и отмечать/i)).toBeInTheDocument();
     expect(screen.getByText(/выполненных и запланированных дней/i)).toBeInTheDocument();
   });
+  it('includes all six newly supplied WorkEnglish mobile screens in both locales', () => {
+    for (const lang of ['en','ru'] as const) {
+      const { unmount } = renderCase('workenglish',lang);
+      const content = cases.find(item=>item.slug==='workenglish')!.content[lang];
+      expect(content.gallery).toHaveLength(12);
+      for (const caption of content.galleryCaptions!.slice(6)) {
+        expect(screen.getByRole('button',{name:caption})).toBeInTheDocument();
+      }
+      unmount();
+    }
+  });
   it('reserves the mobile WorkEnglish cover dimensions', () => {
     renderCase('workenglish', 'en');
     const source = document.querySelector('picture source');
