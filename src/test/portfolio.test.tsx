@@ -28,7 +28,7 @@ describe('portfolio case journeys', () => {
       const item = cases.find((value) => value.slug === slug)!;
       expect(screen.getByRole('heading', { name: item.title.en })).toBeInTheDocument();
     }
-    expect(screen.getByRole('link', { name: /Open Remy/i })).toHaveAttribute('href', 'https://remy-focus-task-app.onrender.com/');
+    expect(screen.getByRole('link', { name: /Open Re:My/i })).toHaveAttribute('href', 'https://remy-focus-task-app.onrender.com/');
     expect(screen.getByRole('link', { name: /Open WorkEnglish/i })).toHaveAttribute('href', 'https://workenglish.workenglish.workers.dev/');
     const card = screen.getByRole('img', { name: /WorkEnglish/i });
     expect(card.getAttribute('src')).toContain('workenglish-cover-card');
@@ -56,6 +56,15 @@ describe('portfolio case journeys', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
+  });
+  it('describes Calendar habit management and Review habit history in both locales', () => {
+    const { unmount } = renderCase('remy', 'en');
+    expect(screen.getByText(/create a habit, configure its schedule/i)).toBeInTheDocument();
+    expect(screen.getByText(/completed and scheduled days/i)).toBeInTheDocument();
+    unmount();
+    renderCase('remy', 'ru');
+    expect(screen.getByText(/создавать привычки и отмечать/i)).toBeInTheDocument();
+    expect(screen.getByText(/выполненных и запланированных дней/i)).toBeInTheDocument();
   });
   it('reserves the mobile WorkEnglish cover dimensions', () => {
     renderCase('workenglish', 'en');

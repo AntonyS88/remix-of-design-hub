@@ -10,10 +10,12 @@ import { GradientBackground } from '@/components/GradientBackground';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { BlurFade } from '@/components/magicui/blur-fade';
+import { RemyCaseSections } from '@/components/RemyCaseSections';
+import remyMobileCover from '@/assets/remy-v2/cover-mobile.svg';
 
 // Intrinsic sizes reserve space before the case cover has loaded.
 const coverSizes: Record<string, readonly [number, number]> = {
-  remy: [2160, 1277],
+  remy: [1600, 900],
   workenglish: [1607, 730],
   'operations-dashboard': [1024, 768],
   'mobile-app-concept': [2000, 1571],
@@ -242,7 +244,6 @@ export default function CasePage() {
   // Layouts are curated per project; image indices refer to the original gallery and lightbox order.
   type Composition = { kind: 'full' | 'responsive' | 'sequence' | 'pair' | 'system'; indices: number[] };
   const compositions: Record<string, Composition[][]> = {
-    remy: [[], [{ kind: 'full', indices: [1] }], [{ kind: 'responsive', indices: [0, 3] }], [{ kind: 'sequence', indices: [2] }]],
     workenglish: [[], [{ kind: 'responsive', indices: [3, 2] }], [{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [4] }]],
     'mobile-app-concept': [[{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [3] }], [{ kind: 'full', indices: [2] }, { kind: 'pair', indices: [4, 5] }], []],
     'forex-trading-simulator': [[{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [2, 3] }], [{ kind: 'sequence', indices: [6, 7, 8, 9, 10] }], [{ kind: 'system', indices: [4, 5] }]],
@@ -323,8 +324,9 @@ export default function CasePage() {
             </div>
           </header>
 
-          <figure className={cn("motion-intro motion-intro-later mt-10 overflow-hidden rounded-[var(--radius-visual)] bg-muted sm:mt-14", caseData.slug === 'workenglish' && "aspect-[390/844] sm:aspect-[1607/730]")}>
+          <figure className={cn("motion-intro motion-intro-later mt-10 overflow-hidden rounded-[var(--radius-visual)] bg-muted sm:mt-14", caseData.slug === 'workenglish' && "aspect-[390/844] sm:aspect-[1607/730]", caseData.slug === 'remy' && 'aspect-[750/950] sm:aspect-[16/9]')}>
             <picture>
+            {caseData.slug === 'remy' && <source media="(max-width: 639px)" srcSet={remyMobileCover} width={750} height={950} />}
             {caseData.slug === 'workenglish' && <source media="(max-width: 639px)" srcSet={workEnglishMobile} width={390} height={844} />}
             <img
               src={caseData.coverImage}
@@ -337,6 +339,7 @@ export default function CasePage() {
           </figure>
 
           <div className="mt-16 sm:mt-20">
+            {caseData.slug === 'remy' ? <RemyCaseSections lang={lang} content={content} onOpen={openLightbox} /> : <>
             <EditorialSection index="00" title={lang === 'ru' ? 'О проекте' : 'Project overview'}>
               <dl className="mt-8 grid grid-cols-2 gap-6 text-sm sm:grid-cols-3">
                 <div><dt className="text-muted-foreground">{lang === 'ru' ? 'Роль' : 'Role'}</dt><dd className="mt-1 font-semibold">{content.hero.role}</dd></div>
@@ -399,6 +402,7 @@ export default function CasePage() {
               </ul>
             </EditorialSection>
 
+            </>}
             {nextCase && <nav aria-label={lang === 'ru' ? 'Следующий проект' : 'Next project'} className="border-t border-border/70 py-10">
               <p className="eyebrow mb-3">{lang === 'ru' ? 'Следующий проект' : 'Next project'}</p>
               <Link to={`/case/${nextCase.slug}`} className="inline-flex items-center gap-3 text-2xl font-semibold tracking-tight hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{nextCase.title[lang]} <ArrowUpRight className="h-5 w-5" /></Link>

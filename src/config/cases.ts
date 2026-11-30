@@ -1,3 +1,4 @@
+import { remyCase } from './remy-case';
 // Case studies content
 // Each case includes full content for the case page
 // NOTE: Replace placeholder images with real case screenshots
@@ -10,10 +11,6 @@ import workEnglishReader from '@/assets/workenglish-reader-desktop.webp';
 import workEnglishListening from '@/assets/workenglish-listening.webp';
 import workEnglishFeedback from '@/assets/workenglish-feedback.webp';
 import workEnglishPracticeMobile from '@/assets/workenglish-practice-mobile.webp';
-import remyFocusDesktop from '@/assets/remy-focus-desktop.webp';
-import remyInboxDesktop from '@/assets/remy-inbox-desktop.webp';
-import remyFocusMobile from '@/assets/remy-focus-mobile.webp';
-import remyTaskMobile from '@/assets/remy-task-mobile.webp';
 import aiVideoHero from '@/assets/ai-video-hero.webp';
 import aiVideoProblem from '@/assets/ai-video-problem.webp';
 import aiVideoResearch from '@/assets/ai-video-research.webp';
@@ -128,95 +125,7 @@ export const cases: CaseStudy[] = [
       },
     },
   },
-  {
-    slug: "remy",
-    coverImage: remyFocusDesktop,
-    coverAspect: 'aspect-[3/2]',
-    tags: ["Product Design", "Productivity", "Responsive"],
-    projectUrl: "https://remy-focus-task-app.onrender.com/",
-    projectCta: { ru: "Открыть Remy", en: "Open Remy" },
-    bento: { colSpan: 4, rowSpan: 2, aspect: 'aspect-[3/2]' },
-    title: {
-      ru: "Remy — менеджер фокуса и задач",
-      en: "Remy — Focus & Task Manager",
-    },
-    summary: {
-      ru: "Собственный таск-менеджер, который помогает организовать задачи, выбрать главное и сосредоточиться на следующем действии",
-      en: "An independent task manager that helps organize tasks, choose what matters, and focus on the next action",
-    },
-    content: {
-      ru: {
-        hero: {
-          title: "Remy — спокойная система фокуса и задач",
-          role: "Product Designer",
-          period: "2026 · в разработке",
-          outcome: "Собственный менеджер задач для организации, управления фокусом и планирования рабочих и повседневных дел",
-        },
-        problem: "Обычные task-менеджеры легко превращаются в длинный backlog: пользователь одновременно должен помнить дела, расставлять приоритеты и каждый раз решать, что делать дальше. Проблема Remy — не хранение задач само по себе, а снижение когнитивной нагрузки между «записал» и «начал делать».",
-        role: "Развиваю Remy как собственный продукт: формулирую проблему и продуктовую модель, проектирую информационную архитектуру, UX/UI и дизайн-систему, а с помощью AI coding agents довожу решения до рабочего прототипа и проверяю их в продукте.",
-        process: [
-          "Сформулировал основную задачу продукта: уменьшить перегрузку между фиксацией задачи и началом действия",
-          "Собрал core loop Capture → Organize → Focus → Do → Complete → Review",
-          "Оставил в быстром Capture только название, а детали раскрыл постепенно через Organize",
-          "Ограничил Focus тремя задачами и выделил одну текущую задачу с одним главным действием",
-          "Спроектировал AI-подсказки для следующего шага и декомпозиции: Remy предлагает, пользователь подтверждает",
-          "Собрал адаптивную компонентную систему для desktop и mobile и проверяю ключевые состояния в рабочем прототипе",
-        ],
-        solution: "Remy превращает длинный список дел в спокойный управляемый поток. Capture быстро сохраняет мысль, Inbox помогает добавить структуру только при необходимости, а Focus намеренно ограничивает день тремя задачами. В режиме выполнения остаются одна текущая задача, понятный следующий шаг и необязательный таймер; Review завершает цикл без давления и чувства вины.",
-        uiDetails: "Интерфейс использует нейтральную палитру и один синий акцент. В каждом контексте выделено одно главное действие, второстепенные настройки раскрываются постепенно, а desktop и mobile сохраняют общую иерархию Capture, Organize, Focus и Complete.",
-        outcome: "Собран рабочий адаптивный прототип ключевого цикла Remy — от быстрого Capture до Focus и завершения задачи. Основные сценарии и состояния реализованы и проверяются в рабочем прототипе. Remy продолжает развиваться: улучшается сохранение данных, авторизация и подготовка продукта к production.",
-        tools: ["React", "TypeScript", "Tailwind CSS", "tRPC"],
-        gallery: [
-          remyFocusDesktop,
-          remyInboxDesktop,
-          remyFocusMobile,
-          remyTaskMobile,
-        ],
-        galleryCaptions: [
-          "Desktop Focus намеренно ограничивает день тремя задачами и показывает одно главное действие.",
-          "Capture-first Inbox хранит всё записанное и предлагает добавить структуру только тогда, когда она помогает.",
-          "Mobile сохраняет приоритет текущей задачи, короткую очередь и быстрый доступ к Capture.",
-          "Organize раскрывает контекст постепенно, а AI предлагает следующий шаг только с подтверждением пользователя.",
-        ],
-        galleryLayout: 'screens',
-      },
-      en: {
-        hero: {
-          title: "Remy — a calm focus and task system",
-          role: "Product Designer",
-          period: "2026 · in progress",
-          outcome: "An independent task manager for organizing tasks, managing focus, and planning work and everyday life",
-        },
-        problem: "Traditional task managers easily become long backlogs: people have to remember tasks, prioritize them, and repeatedly decide what to do next. Remy focuses on the gap between capturing a task and actually starting it, reducing the cognitive load around choosing the next action.",
-        role: "I develop Remy as an independent product: framing the problem and product model, designing the information architecture, UX/UI and design system, then using AI coding agents to turn decisions into a working prototype and test them in the product.",
-        process: [
-          "Defined the core product job: reduce the overload between capturing a task and starting it",
-          "Mapped the Capture → Organize → Focus → Do → Complete → Review loop",
-          "Kept quick Capture to a title and progressively disclosed details through Organize",
-          "Limited Focus to three tasks and emphasized one current task with one primary action",
-          "Designed AI suggestions for the next step and task breakdown: Remy proposes, the user confirms",
-          "Built a responsive component system for desktop and mobile and continue testing key states in the working prototype",
-        ],
-        solution: "Remy turns a long task list into a calm, manageable flow. Capture saves a thought quickly, Inbox adds structure only when it helps, and Focus intentionally limits the day to three tasks. Do keeps one current task, a clear next action, and an optional timer in view; Review closes the loop without pressure or guilt.",
-        uiDetails: "The interface uses a neutral palette with one blue accent. Each context emphasizes one primary action, secondary settings are progressively disclosed, and desktop and mobile preserve the same Capture, Organize, Focus, and Complete hierarchy.",
-        outcome: "A working responsive prototype now covers Remy's core loop from quick Capture to Focus and task completion. The main journeys and states are implemented and checked in the working prototype. Remy remains in active development, with persistence, authentication and production readiness continuing to improve.",
-        tools: ["React", "TypeScript", "Tailwind CSS", "tRPC"],
-        gallery: [
-          remyFocusDesktop,
-          remyInboxDesktop,
-          remyFocusMobile,
-          remyTaskMobile,
-        ],
-        galleryCaptions: [
-          "Desktop Focus intentionally limits the day to three tasks and presents one primary action.",
-          "The capture-first Inbox stores everything and adds structure only when it helps.",
-          "Mobile preserves the current task, a short queue, and fast access to Capture.",
-          "Organize reveals context progressively, while AI suggests the next step only after user confirmation.",
-        ],
-        galleryLayout: 'screens',
-      },
-    },
-  },
+  remyCase,
   {
     slug: "operations-dashboard",
     coverImage: caseDashboard,
