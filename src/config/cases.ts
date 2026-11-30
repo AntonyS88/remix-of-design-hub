@@ -8,6 +8,7 @@ import { workEnglishCopy } from '@/config/workenglish-copy';
 import workEnglishCover from '@/assets/workenglish-v2/cover.svg';
 import workEnglishExplore from '@/assets/workenglish-explore.webp';
 import workEnglishReader from '@/assets/workenglish-reader-desktop.webp';
+import workEnglishProgress from '@/assets/workenglish-v2/progress-web.webp';
 import workEnglishListening from '@/assets/workenglish-listening.webp';
 import workEnglishFeedback from '@/assets/workenglish-feedback.webp';
 import workEnglishPracticeMobile from '@/assets/workenglish-practice-mobile.webp';
@@ -102,8 +103,8 @@ export const cases: CaseStudy[] = [
           { title: 'Следующие итерации', description: 'Дальнейшее развитие повторения и персонализации; синхронизация между устройствами, AI-обратная связь и разговорная практика остаются планами.' },
         ],
         tools: ['Product Design', 'UX', 'Design System', 'AI coding agents'],
-        gallery: [workEnglishListening, workEnglishFeedback, workEnglishPracticeMobile, workEnglishExplore, workEnglishReader],
-        galleryCaptions: ['Аудирование связывает распознавание рабочей фразы с выбором ответа и управлением скоростью.', 'Обратная связь сразу показывает ответ, перевод и возможность прослушать пример.', 'Мобильный Sprint удерживает одну задачу и выбранный ответ в фокусе.', 'Explore помогает выбрать материал по интересующей теме и уровню.', 'Чтение объединяет профессиональный контекст, перевод и прослушивание.'],
+        gallery: [workEnglishListening, workEnglishFeedback, workEnglishPracticeMobile, workEnglishExplore, workEnglishReader, workEnglishProgress],
+        galleryCaptions: ['Аудирование связывает распознавание рабочей фразы с выбором ответа и управлением скоростью.', 'Обратная связь сразу показывает ответ, перевод и возможность прослушать пример.', 'Мобильный Sprint удерживает одну задачу и выбранный ответ в фокусе.', 'Explore помогает выбрать материал по интересующей теме и уровню.', 'Чтение объединяет профессиональный контекст, перевод и прослушивание.', 'Progress: недельная цель, результаты проверенных заданий и сигналы для повторения.'],
         galleryLayout: 'screens',
       },
       en: {
@@ -119,8 +120,8 @@ export const cases: CaseStudy[] = [
           { title: 'Next product iterations', description: 'Further improvements to review and personalisation; cross-device sync, AI feedback and speaking practice remain planned.' },
         ],
         tools: ['Product Design', 'UX', 'Design System', 'AI coding agents'],
-        gallery: [workEnglishListening, workEnglishFeedback, workEnglishPracticeMobile, workEnglishExplore, workEnglishReader],
-        galleryCaptions: ['Listening combines recognition of a work phrase with answer choices and playback speed controls.', 'Feedback makes the answer, translation and audio example immediately available.', 'The mobile Sprint keeps one task and the selected answer in focus.', 'Explore helps learners choose material by topic and level.', 'Reading brings work-related content, translations and listening together.'],
+        gallery: [workEnglishListening, workEnglishFeedback, workEnglishPracticeMobile, workEnglishExplore, workEnglishReader, workEnglishProgress],
+        galleryCaptions: ['Listening combines recognition of a work phrase with answer choices and playback speed controls.', 'Feedback makes the answer, translation and audio example immediately available.', 'The mobile Sprint keeps one task and the selected answer in focus.', 'Explore helps learners choose material by topic and level.', 'Reading brings work-related content, translations and listening together.', 'Progress: weekly goal, verified exercise results and review signals.'],
         galleryLayout: 'screens',
       },
     },
