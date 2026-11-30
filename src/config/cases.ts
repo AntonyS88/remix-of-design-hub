@@ -9,7 +9,7 @@ import workEnglishCover from '@/assets/workenglish-v2/cover-approved.webp';
 import workEnglishExplore from '@/assets/workenglish-explore.webp';
 import workEnglishReader from '@/assets/workenglish-reader-desktop.webp';
 import workEnglishProgress from '@/assets/workenglish-v2/progress-web.webp';
-import workEnglishListening from '@/assets/workenglish-v2/listening-cropped-v3.svg';
+import workEnglishListening from '@/assets/workenglish-v2/listening-final.webp';
 import workEnglishFeedback from '@/assets/workenglish-feedback.webp';
 import workEnglishPracticeMobile from '@/assets/workenglish-practice-mobile.webp';
 import weSprintMobile from '@/assets/workenglish-v2/sprint-mobile.webp';
