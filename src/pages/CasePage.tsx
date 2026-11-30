@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { cases, getCaseBySlug } from '@/config/cases';
-import workEnglishMobile from '@/assets/workenglish-practice-mobile.webp';
+import workEnglishMobile from '@/assets/workenglish-v2/cover-mobile.svg';
+import { WorkEnglishCaseSections } from '@/components/WorkEnglishCaseSections';
 import { siteConfig } from '@/config/site.config';
 import { Header } from '@/components/Header';
 import { GradientBackground } from '@/components/GradientBackground';
@@ -16,7 +17,7 @@ import remyMobileCover from '@/assets/remy-v2/cover-mobile.svg';
 // Intrinsic sizes reserve space before the case cover has loaded.
 const coverSizes: Record<string, readonly [number, number]> = {
   remy: [1672, 941],
-  workenglish: [1607, 730],
+  workenglish: [1600, 900],
   'operations-dashboard': [1024, 768],
   'mobile-app-concept': [2000, 1571],
   'forex-trading-simulator': [1600, 1054],
@@ -324,10 +325,10 @@ export default function CasePage() {
             </div>
           </header>
 
-          <figure className={cn("motion-intro motion-intro-later mt-10 overflow-hidden rounded-[var(--radius-visual)] bg-muted sm:mt-14", caseData.slug === 'workenglish' && "aspect-[390/844] sm:aspect-[1607/730]", caseData.slug === 'remy' && 'aspect-[750/950] sm:aspect-[16/9]')}>
+          <figure className={cn("motion-intro motion-intro-later mt-10 overflow-hidden rounded-[var(--radius-visual)] bg-muted sm:mt-14", caseData.slug === 'workenglish' && "aspect-[750/950] sm:aspect-[16/9]", caseData.slug === 'remy' && 'aspect-[750/950] sm:aspect-[16/9]')}>
             <picture>
             {caseData.slug === 'remy' && <source media="(max-width: 639px)" srcSet={remyMobileCover} width={750} height={950} />}
-            {caseData.slug === 'workenglish' && <source media="(max-width: 639px)" srcSet={workEnglishMobile} width={390} height={844} />}
+            {caseData.slug === 'workenglish' && <source media="(max-width: 639px)" srcSet={workEnglishMobile} width={750} height={950} />}
             <img
               src={caseData.coverImage}
               alt={caseData.title[lang]}
@@ -339,7 +340,7 @@ export default function CasePage() {
           </figure>
 
           <div className="mt-16 sm:mt-20">
-            {caseData.slug === 'remy' ? <RemyCaseSections lang={lang} content={content} onOpen={openLightbox} /> : <>
+            {caseData.slug === 'remy' ? <RemyCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'workenglish' ? <WorkEnglishCaseSections lang={lang} content={content} onOpen={openLightbox} /> : <>
             <EditorialSection index="00" title={lang === 'ru' ? 'О проекте' : 'Project overview'}>
               <dl className="mt-8 grid grid-cols-2 gap-6 text-sm sm:grid-cols-3">
                 <div><dt className="text-muted-foreground">{lang === 'ru' ? 'Роль' : 'Role'}</dt><dd className="mt-1 font-semibold">{content.hero.role}</dd></div>

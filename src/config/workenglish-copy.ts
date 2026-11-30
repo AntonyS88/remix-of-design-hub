@@ -1,35 +1,34 @@
-// Case copy is kept separate until production screenshots are ready to integrate.
 export const workEnglishCopy = {
-  ru: {
-    title: 'WorkEnglish — практика английского для рабочих ситуаций',
-    summary: 'Собственный продукт для короткой практики рабочего английского через реальные ситуации, задания, аудирование и обратную связь.',
-    problem: 'Можно знать слова и грамматику, но всё равно долго формулировать мысль на встрече, интервью или презентации. WorkEnglish проверяет гипотезу: короткая практика в рабочих контекстах, активное воспроизведение и разбор ошибок помогают сократить разрыв между «знаю» и «могу использовать».',
-    role: 'Развиваю WorkEnglish как собственный продукт: определяю проблему, учебный цикл, roadmap и границы MVP; проектирую пользовательские сценарии, интерфейсы и дизайн-систему; с помощью AI coding agents довожу решения до работающей бета-версии и проверяю их в продукте.',
-    process: [
-      'Сформулировал проблему: знания языка не равны способности быстро использовать его в рабочем контексте',
-      'Собрал учебный цикл Diagnose → Learn → Practice → Analyze → Remember → Repeat',
-      'Спроектировал Today и короткий Sprint с последовательностью заданий и мгновенной обратной связью',
-      'Продумал сохранение активной сессии, выбранного ответа и обратной связи при перезагрузке',
-      'Добавил аудирование и Explore-материалы с чтением, переводом и проверкой понимания',
-      'Собрал адаптивную компонентную систему для компьютера и мобильных устройств и проверяю её в работающем продукте',
+  "ru": {
+    "title": "WorkEnglish — английский, который нужен в работе",
+    "summary": "Собственный образовательный продукт для практики рабочего английского, запоминания фраз и работы над повторяющимися ошибками.",
+    "problem": "Я начал WorkEnglish с собственной проблемы: можно понимать английский и знать грамматику, но теряться, когда нужно объяснить решение, ответить на вопрос на собеседовании или обсудить задачу с коллегой. Гипотеза продукта — сделать короткую практику релевантной реальным рабочим ситуациям и использовать ошибки как сигналы для следующих занятий.",
+    "role": "Я отвечаю за продуктовую стратегию, учебную модель, приоритеты MVP, информационную архитектуру, UX/UI и дизайн-систему. С помощью AI coding agents реализую и проверяю решения, сохраняя контроль над логикой обучения и качеством обратной связи.",
+    "process": [
+      "Определение аудитории: специалисты, которым нужен английский для работы",
+      "Diagnose → Learn → Practice → Analyze → Remember → Repeat",
+      "Проектирование короткой ежедневной практики и последовательных заданий",
+      "Сохранение состояния активного занятия",
+      "Обратная связь с учётом надёжности оценки",
+      "Развитие контента, адаптивного интерфейса и дизайн-системы"
     ],
-    solution: 'Today снижает порог входа и предлагает начать короткую сессию без лишнего выбора. Sprint удерживает пользователя в одном задании за раз, а обратная связь сразу связывает ответ, перевод и аудиопример. Explore добавляет чтение и аудирование по темам. Персонализация, повторение, разговорная практика и AI-обратная связь развиваются отдельными итерациями.',
-    outcome: 'Публичная бета-версия уже покрывает основной учебный сценарий на компьютере и мобильных устройствах: короткие занятия, несколько типов заданий, обратная связь, аудирование и Explore. Данные обучения пока хранятся локально; синхронизация между устройствами, голосовая практика и AI-обратная связь остаются следующими этапами.',
+    "solution": "Today помогает выбрать практику на сегодня. Sprint показывает одно задание за раз, объясняет результат и связывает ответ с рабочим контекстом. Explore предлагает чтение и аудирование, а библиотека фраз и повторение помогают возвращаться к изученному материалу. Персонализация строится на доступных сигналах, а не на обещании точно определить уровень языка.",
+    "outcome": "Создан работающий web/PWA-продукт для ежедневной практики. В доступных материалах представлены задания, обратная связь, аудирование и Explore. Учебные данные в проверенной версии хранятся локально. Эффективность обучения и востребованность продукта предстоит подтвердить с внешними пользователями."
   },
-  en: {
-    title: 'WorkEnglish — English practice for real work situations',
-    summary: 'An independent product for short, focused practice of workplace English through realistic situations, exercises, listening and feedback.',
-    problem: 'Learners can know vocabulary and grammar yet still struggle to find the right words in a meeting, interview or presentation. WorkEnglish tests a product hypothesis: short practice in workplace contexts, active recall and error feedback can reduce the gap between knowing English and using it.',
-    role: 'I develop WorkEnglish as an independent product: defining the problem, learning loop, roadmap and MVP scope; designing user flows, interfaces and the design system; and using AI coding agents to turn decisions into a working beta that I can test in the product.',
-    process: [
-      'Framed the core problem: language knowledge does not equal fast retrieval in real work situations',
-      'Built the learning loop: Diagnose → Learn → Practice → Analyze → Remember → Repeat',
-      'Designed Today and a short Sprint with sequential exercises and immediate feedback',
-      'Designed persistence for the active session, selected answer and feedback across reloads',
-      'Added listening and Explore content with reading, translation and comprehension practice',
-      'Built a responsive component system for desktop and mobile and continue validating it in the live product',
+  "en": {
+    "title": "WorkEnglish — English you need at work",
+    "summary": "An independent learning product for workplace English practice, phrase retrieval and recurring mistakes.",
+    "problem": "WorkEnglish started with my own challenge: understanding English and knowing grammar does not always mean being able to explain a decision, answer an interview question or discuss a task with a colleague. The product hypothesis is to make short practice relevant to real work situations and use mistakes as signals for future sessions.",
+    "role": "I own product strategy, the learning model, MVP priorities, information architecture, UX/UI and design system. I use AI coding agents to implement and verify decisions while retaining control of learning logic and feedback quality.",
+    "process": [
+      "Defined the audience: professionals who need English at work",
+      "Diagnose → Learn → Practice → Analyze → Remember → Repeat",
+      "Designed short daily practice and sequential exercises",
+      "Preserved active session state",
+      "Designed feedback around evaluation confidence",
+      "Expanded content, responsive UI and design-system patterns"
     ],
-    solution: 'Today lowers the barrier to starting with a short session and minimal choice. Sprint keeps attention on one exercise at a time, while feedback connects the answer, translation and audio example in one place. Explore adds reading and listening by topic. Personalisation, review, speaking practice and AI feedback are being developed as separate iterations.',
-    outcome: 'The public beta now covers the core learning flow on desktop and mobile: short sessions, multiple exercise types, feedback, listening and Explore content. Learning data is still stored locally; cross-device sync, speaking practice and AI feedback remain the next stages.',
-  },
+    "solution": "Today helps learners choose what to practice. Sprint presents one task at a time, explains results and connects answers with work contexts. Explore offers reading and listening, while the phrase library and review help revisit material. Personalization uses available evidence rather than claiming to establish precise proficiency.",
+    "outcome": "A working web/PWA learning product has been built. Available materials demonstrate exercises, feedback, listening and Explore. Learning data is device-local in the reviewed version. Learning effectiveness and market demand still need external validation."
+  }
 } as const;

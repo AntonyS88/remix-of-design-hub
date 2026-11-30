@@ -31,7 +31,7 @@ describe('portfolio case journeys', () => {
     expect(screen.getByRole('link', { name: /Open Re:My/i })).toHaveAttribute('href', 'https://remy-focus-task-app.onrender.com/');
     expect(screen.getByRole('link', { name: /Open WorkEnglish/i })).toHaveAttribute('href', 'https://workenglish.workenglish.workers.dev/');
     const card = screen.getByRole('img', { name: /WorkEnglish/i });
-    expect(card.getAttribute('src')).toContain('workenglish-cover-card');
+    expect(card.getAttribute('src')).toContain('cover');
   });
   for (const slug of ['remy', 'workenglish', 'mobile-app-concept', 'forex-trading-simulator']) {
     for (const lang of ['en', 'ru'] as const) {
@@ -69,8 +69,8 @@ describe('portfolio case journeys', () => {
   it('reserves the mobile WorkEnglish cover dimensions', () => {
     renderCase('workenglish', 'en');
     const source = document.querySelector('picture source');
-    expect(source).toHaveAttribute('width', '390');
-    expect(source).toHaveAttribute('height', '844');
+    expect(source).toHaveAttribute('width', '750');
+    expect(source).toHaveAttribute('height', '950');
   });
   it('retains every Forex gallery image and caption', () => {
     renderCase('forex-trading-simulator', 'en');

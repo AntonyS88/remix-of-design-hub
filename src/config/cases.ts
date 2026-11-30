@@ -5,7 +5,7 @@ import { remyCase } from './remy-case';
 
 import caseDashboard from '@/assets/case-operations-dashboard.jpg';
 import { workEnglishCopy } from '@/config/workenglish-copy';
-import workEnglishCover from '@/assets/workenglish-cover.webp';
+import workEnglishCover from '@/assets/workenglish-v2/cover.svg';
 import workEnglishExplore from '@/assets/workenglish-explore.webp';
 import workEnglishReader from '@/assets/workenglish-reader-desktop.webp';
 import workEnglishListening from '@/assets/workenglish-listening.webp';
@@ -82,20 +82,20 @@ export const cases: CaseStudy[] = [
   {
     slug: 'workenglish',
     coverImage: workEnglishCover,
-    coverAspect: 'aspect-[1607/730]',
-    tags: ['Product Design', 'EdTech', 'Responsive'],
+    coverAspect: 'aspect-[16/9]',
+    tags: ['Product Design', 'EdTech', 'Web / PWA'],
     projectUrl: 'https://workenglish.workenglish.workers.dev/',
     projectCta: { ru: 'Открыть WorkEnglish', en: 'Open WorkEnglish' },
     title: { ru: 'WorkEnglish — английский для работы', en: 'WorkEnglish — English for work' },
     summary: { ru: workEnglishCopy.ru.summary, en: workEnglishCopy.en.summary },
     content: {
       ru: {
-        hero: { title: workEnglishCopy.ru.title, role: 'Product Designer', period: '2026 · в разработке', outcome: 'Публичная бета-версия для короткой практики рабочего английского: задания, обратная связь, аудирование и материалы по темам.' },
+        hero: { title: workEnglishCopy.ru.title, role: 'Product Designer', period: '2026 · в разработке', outcome: 'Собственный образовательный продукт для короткой практики рабочего английского, развития активного словаря и разбора ошибок.' },
         problem: workEnglishCopy.ru.problem,
         role: workEnglishCopy.ru.role,
         process: [...workEnglishCopy.ru.process],
         solution: workEnglishCopy.ru.solution,
-        uiDetails: 'Адаптивный интерфейс сохраняет одну и ту же логику на компьютере и телефоне. Общие компоненты, ясная иерархия и последовательные действия помогают сосредоточиться на задании, а не на навигации.',
+        uiDetails: 'Дизайн-система на основе shadcn/ui: семантические токены, нейтральные поверхности, индиго-акцент и состояния учебной обратной связи. Адаптивный интерфейс удерживает внимание на текущем задании.',
         outcome: workEnglishCopy.ru.outcome,
         outcomeDetails: [
           { title: 'Работает сейчас', description: 'Today, Sprint, задания с обратной связью, аудирование и Explore. Учебный прогресс хранится локально в браузере.' },
@@ -107,12 +107,12 @@ export const cases: CaseStudy[] = [
         galleryLayout: 'screens',
       },
       en: {
-        hero: { title: workEnglishCopy.en.title, role: 'Product Designer', period: '2026 · in progress', outcome: 'A public beta for focused workplace English practice with Sprint exercises, feedback, listening and Explore.' },
+        hero: { title: workEnglishCopy.en.title, role: 'Product Designer', period: '2026 · in progress', outcome: 'An independent learning product for short workplace English practice, active vocabulary and learning from mistakes.' },
         problem: workEnglishCopy.en.problem,
         role: workEnglishCopy.en.role,
         process: [...workEnglishCopy.en.process],
         solution: workEnglishCopy.en.solution,
-        uiDetails: 'A responsive interface makes short practice sessions accessible on desktop and mobile. Shared components, clear hierarchy and sequential actions keep attention on the task.',
+        uiDetails: 'A shadcn/ui-based design system combines semantic tokens, neutral surfaces, an indigo accent and learning feedback states. Responsive layouts keep attention on the current exercise.',
         outcome: workEnglishCopy.en.outcome,
         outcomeDetails: [
           { title: 'Currently working', description: 'Today, Sprint, feedback exercises, listening and Explore are live. Learning progress is stored locally in the browser.' },
