@@ -5,7 +5,7 @@ import { remyCase } from './remy-case';
 
 import caseDashboard from '@/assets/case-operations-dashboard.jpg';
 import { workEnglishCopy } from '@/config/workenglish-copy';
-import workEnglishCover from '@/assets/workenglish-v2/cover.svg';
+import workEnglishCover from '@/assets/workenglish-v2/cover-approved.webp';
 import workEnglishExplore from '@/assets/workenglish-explore.webp';
 import workEnglishReader from '@/assets/workenglish-reader-desktop.webp';
 import workEnglishProgress from '@/assets/workenglish-v2/progress-web.webp';

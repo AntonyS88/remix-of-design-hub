@@ -17,7 +17,7 @@ import remyMobileCover from '@/assets/remy-v2/cover-mobile.svg';
 // Intrinsic sizes reserve space before the case cover has loaded.
 const coverSizes: Record<string, readonly [number, number]> = {
   remy: [1672, 941],
-  workenglish: [1600, 900],
+  workenglish: [1672, 941],
   'operations-dashboard': [1024, 768],
   'mobile-app-concept': [2000, 1571],
   'forex-trading-simulator': [1600, 1054],
