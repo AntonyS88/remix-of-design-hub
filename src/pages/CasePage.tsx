@@ -12,6 +12,8 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { RemyCaseSections } from '@/components/RemyCaseSections';
+import { VideoCaseSections } from '@/components/VideoCaseSections';
+import videoMobileCover from '@/assets/ai-video-v2/cover-mobile.svg';
 import remyMobileCover from '@/assets/remy-v2/cover-mobile.svg';
 
 // Intrinsic sizes reserve space before the case cover has loaded.
@@ -19,7 +21,7 @@ const coverSizes: Record<string, readonly [number, number]> = {
   remy: [1672, 941],
   workenglish: [1672, 941],
   'operations-dashboard': [1024, 768],
-  'mobile-app-concept': [2000, 1571],
+  'mobile-app-concept': [1600, 900],
   'forex-trading-simulator': [1600, 1054],
 };
 
@@ -246,7 +248,6 @@ export default function CasePage() {
   type Composition = { kind: 'full' | 'responsive' | 'sequence' | 'pair' | 'system'; indices: number[] };
   const compositions: Record<string, Composition[][]> = {
     workenglish: [[], [{ kind: 'responsive', indices: [3, 2] }], [{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [4] }]],
-    'mobile-app-concept': [[{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [3] }], [{ kind: 'full', indices: [2] }, { kind: 'pair', indices: [4, 5] }], []],
     'forex-trading-simulator': [[{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [2, 3] }], [{ kind: 'sequence', indices: [6, 7, 8, 9, 10] }], [{ kind: 'system', indices: [4, 5] }]],
   };
   const imageGroups = compositions[caseData.slug] ?? [[], [], [{ kind: 'full' as const, indices: content.gallery.map((_, index) => index) }], []];
@@ -325,8 +326,9 @@ export default function CasePage() {
             </div>
           </header>
 
-          <figure className={cn("motion-intro motion-intro-later mt-10 overflow-hidden rounded-[var(--radius-visual)] bg-muted sm:mt-14", caseData.slug === 'workenglish' && "aspect-[750/950] sm:aspect-[16/9]", caseData.slug === 'remy' && 'aspect-[750/950] sm:aspect-[16/9]')}>
+          <figure className={cn("motion-intro motion-intro-later mt-10 overflow-hidden rounded-[var(--radius-visual)] bg-muted sm:mt-14", caseData.slug === 'workenglish' && "aspect-[750/950] sm:aspect-[16/9]", (caseData.slug === 'remy' || caseData.slug === 'mobile-app-concept') && 'aspect-[750/950] sm:aspect-[16/9]')}>
             <picture>
+            {caseData.slug === 'mobile-app-concept' && <source media="(max-width: 639px)" srcSet={videoMobileCover} width={750} height={950} />}
             {caseData.slug === 'remy' && <source media="(max-width: 639px)" srcSet={remyMobileCover} width={750} height={950} />}
             {caseData.slug === 'workenglish' && <source media="(max-width: 639px)" srcSet={workEnglishMobile} width={750} height={950} />}
             <img
@@ -340,7 +342,7 @@ export default function CasePage() {
           </figure>
 
           <div className="mt-16 sm:mt-20">
-            {caseData.slug === 'remy' ? <RemyCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'workenglish' ? <WorkEnglishCaseSections lang={lang} content={content} onOpen={openLightbox} /> : <>
+            {caseData.slug === 'remy' ? <RemyCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'workenglish' ? <WorkEnglishCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'mobile-app-concept' ? <VideoCaseSections lang={lang} content={content} onOpen={openLightbox} /> : <>
             <EditorialSection index="00" title={lang === 'ru' ? 'О проекте' : 'Project overview'}>
               <dl className="mt-8 grid grid-cols-2 gap-6 text-sm sm:grid-cols-3">
                 <div><dt className="text-muted-foreground">{lang === 'ru' ? 'Роль' : 'Role'}</dt><dd className="mt-1 font-semibold">{content.hero.role}</dd></div>

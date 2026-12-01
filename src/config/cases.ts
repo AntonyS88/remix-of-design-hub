@@ -1,3 +1,9 @@
+import aiVideoHero from '@/assets/ai-video-v2/cover.svg';
+import aiVideoSuggestion from '@/assets/ai-video-v2/suggestion.svg';
+import aiVideoVoice from '@/assets/ai-video-v2/voice.svg';
+import aiVideoProcessing from '@/assets/ai-video-v2/processing.svg';
+import aiVideoPreview from '@/assets/ai-video-v2/preview.svg';
+import aiVideoShare from '@/assets/ai-video-v2/share.svg';
 import { remyCase } from './remy-case';
 // Case studies content
 // Each case includes full content for the case page
@@ -18,13 +24,6 @@ import weExploreMobile from '@/assets/workenglish-v2/explore-mobile.webp';
 import wePhrasesMobile from '@/assets/workenglish-v2/phrases-mobile.webp';
 import wePracticeMobile from '@/assets/workenglish-v2/practice-mobile.webp';
 import weTodayMobile from '@/assets/workenglish-v2/today-mobile.webp';
-import aiVideoHero from '@/assets/ai-video-hero.webp';
-import aiVideoProblem from '@/assets/ai-video-problem.webp';
-import aiVideoResearch from '@/assets/ai-video-research.webp';
-import aiVideoSolution from '@/assets/ai-video-solution.webp';
-import aiVideoAgenticFlow from '@/assets/ai-video-agentic-flow.webp';
-import aiVideoDesign from '@/assets/ai-video-design.webp';
-import aiVideoOutput from '@/assets/ai-video-output.webp';
 import forexHero from '@/assets/forex-hero.webp';
 import forexBrief from '@/assets/forex-brief.webp';
 import forexJtbd from '@/assets/forex-jtbd.webp';
@@ -206,6 +205,7 @@ export const cases: CaseStudy[] = [
   {
     slug: "mobile-app-concept",
     coverImage: aiVideoHero,
+    coverAspect: 'aspect-[16/9]',
     tags: ["Product Design", "Mobile", "AI"],
     bento: { colSpan: 2, rowSpan: 1, aspect: 'aspect-[4/3]' },
     title: {
@@ -238,22 +238,14 @@ export const cases: CaseStudy[] = [
         uiDetails: "Тёмный мобильный интерфейс использует один фиолетовый акцент, крупные CTA и сфокусированные состояния агента. Пользователь сохраняет контроль над результатом без сложного монтажного таймлайна.",
         outcome: "Сформирован целостный агентный сценарий: подготовительную работу берёт на себя AI, а пользователь сохраняет контроль над результатом, уточнением и публикацией без сложного таймлайна.",
         tools: ["Figma", "FigJam", "AI prototyping", "iOS HIG"],
-        gallery: [
-          aiVideoProblem,
-          aiVideoResearch,
-          aiVideoSolution,
-          aiVideoAgenticFlow,
-          aiVideoDesign,
-          aiVideoOutput,
-        ],
+        gallery: [aiVideoSuggestion, aiVideoVoice, aiVideoProcessing, aiVideoPreview, aiVideoShare],
         galleryCaptions: [
-          "Традиционный монтаж требует слишком много решений.",
-          "Разбор AI-first паттернов помог сформулировать модель проактивного агента.",
-          "Агент берёт инициативу, пользователь подтверждает результат.",
-          "Пять шагов от анализа галереи до публикации.",
-          "Voice-first интерфейс помогает быстро уточнить выбор.",
-          "AI выбирает лучшие кадры, собирает ролик и готовит его к публикации.",
-        ],
+  "Проактивное предложение: агент предлагает собрать ролик из доступных видео.",
+  "Голосовой режим: уточнение творческого намерения без монтажного таймлайна.",
+  "Состояние обработки: анализ видео, подбор музыки и сборка черновика.",
+  "Предпросмотр: рекомендованный ролик, альтернативы и подтверждение выбора.",
+  "Завершение: сохранение ролика и выбор способа публикации."
+],
       },
       en: {
         hero: {
@@ -276,22 +268,14 @@ export const cases: CaseStudy[] = [
         uiDetails: "A dark mobile UI with one purple accent, clear CTAs, and focused agent states. The experience preserves user control without exposing a complex timeline.",
         outcome: "The result is a coherent agentic concept: AI takes on the preparation work while the user keeps control over the result, refinement and publishing without a complex timeline.",
         tools: ["Figma", "FigJam", "AI prototyping", "iOS HIG"],
-        gallery: [
-          aiVideoProblem,
-          aiVideoResearch,
-          aiVideoSolution,
-          aiVideoAgenticFlow,
-          aiVideoDesign,
-          aiVideoOutput,
-        ],
+        gallery: [aiVideoSuggestion, aiVideoVoice, aiVideoProcessing, aiVideoPreview, aiVideoShare],
         galleryCaptions: [
-          "Traditional editing asks users to make too many decisions.",
-          "AI-first pattern analysis helped shape the proactive-agent model.",
-          "The agent takes initiative; the user approves the result.",
-          "Five steps take the experience from analysis to publishing.",
-          "A voice-first interface makes refinement fast and direct.",
-          "AI selects the best shots, assembles the reel, and prepares it to share.",
-        ],
+  "Proactive suggestion: the agent offers to assemble a reel from available videos.",
+  "Voice mode: refine creative intent without an editing timeline.",
+  "Processing: video analysis, music selection and draft assembly.",
+  "Preview: a recommended reel, alternatives and explicit approval.",
+  "Completion: save the reel and choose how to share it."
+],
       },
     },
   },
