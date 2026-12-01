@@ -248,17 +248,17 @@ export default function CasePage() {
   const compositions: Record<string, Composition[][]> = {
     workenglish: [[], [{ kind: 'responsive', indices: [3, 2] }], [{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [4] }]],
     'mobile-app-concept': [[{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [3] }], [{ kind: 'full', indices: [2] }, { kind: 'full', indices: [4, 5] }], []],
-    'forex-trading-simulator': [[{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [2, 3] }], [{ kind: 'sequence', indices: [6, 7, 8, 9, 10] }], [{ kind: 'system', indices: [4, 5] }]],
+    'forex-trading-simulator': [[{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [2, 3] }], [{ kind: 'full', indices: [6, 7, 8, 9, 10] }], [{ kind: 'system', indices: [4, 5] }]],
   };
   const imageGroups = compositions[caseData.slug] ?? [[], [], [{ kind: 'full' as const, indices: content.gallery.map((_, index) => index) }], []];
-  const fullWidthVideo = caseData.slug === 'mobile-app-concept';
+  const fullWidthGallery = caseData.slug === 'mobile-app-concept' || caseData.slug === 'forex-trading-simulator';
   const figure = (index: number) => {
     const image = content.gallery[index];
     const caption = content.galleryCaptions?.[index];
     return (
       <figure key={`${image}-${index}`} className="mb-8 min-w-0 break-inside-avoid sm:mb-6">
-        <button type="button" data-video-screen={fullWidthVideo ? index : undefined} onClick={() => openLightbox(index)} className="block w-full overflow-hidden rounded-[var(--radius-visual)] bg-muted text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4" aria-label={caption || lightboxLabels.goTo(index + 1)}>
-          <img src={image} alt={caption || `${caseData.title[lang]} — ${index + 1}`} loading={fullWidthVideo ? 'eager' : 'lazy'} decoding="async" className="block h-auto w-full object-contain" />
+        <button type="button" data-video-screen={caseData.slug === 'mobile-app-concept' ? index : undefined} data-forex-screen={caseData.slug === 'forex-trading-simulator' ? index : undefined} onClick={() => openLightbox(index)} className="block w-full overflow-hidden rounded-[var(--radius-visual)] bg-muted text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4" aria-label={caption || lightboxLabels.goTo(index + 1)}>
+          <img src={image} alt={caption || `${caseData.title[lang]} — ${index + 1}`} loading={fullWidthGallery ? 'eager' : 'lazy'} decoding="async" className="block h-auto w-full object-contain" />
         </button>
         {caption && <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">{caption}</figcaption>}
       </figure>
@@ -350,16 +350,16 @@ export default function CasePage() {
                 <div><dt className="text-muted-foreground">{lang === 'ru' ? 'Платформа' : 'Platform'}</dt><dd className="mt-1 font-semibold">{platforms[caseData.slug] ?? 'Web'}</dd></div>
               </dl>
             </EditorialSection>
-            <EditorialSection index="01" title={lang === 'ru' ? 'Проблема и гипотеза' : 'Problem & hypothesis'} fullWidthImages={fullWidthVideo ? renderImages(imageGroups[0]) : undefined}>
+            <EditorialSection index="01" title={lang === 'ru' ? 'Проблема и гипотеза' : 'Problem & hypothesis'} fullWidthImages={fullWidthGallery ? renderImages(imageGroups[0]) : undefined}>
               <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{content.problem}</p>
-              {!fullWidthVideo && renderImages(imageGroups[0])}
+              {!fullWidthGallery && renderImages(imageGroups[0])}
             </EditorialSection>
 
             <EditorialSection index="02" title={t.casePage.role}>
               <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{content.role}</p>
             </EditorialSection>
 
-            <EditorialSection index="03" title={lang === 'ru' ? 'Процесс и сценарии' : 'Process & user flows'} fullWidthImages={fullWidthVideo ? renderImages(imageGroups[1]) : undefined}>
+            <EditorialSection index="03" title={lang === 'ru' ? 'Процесс и сценарии' : 'Process & user flows'} fullWidthImages={fullWidthGallery ? renderImages(imageGroups[1]) : undefined}>
               <ol className="divide-y divide-border/70 border-y border-border/70">
                 {content.process.map((step, index) => (
                   <li key={step} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 py-4 text-sm leading-relaxed text-muted-foreground sm:grid-cols-[3rem_minmax(0,1fr)] sm:text-base">
@@ -368,17 +368,17 @@ export default function CasePage() {
                   </li>
                 ))}
               </ol>
-              {!fullWidthVideo && renderImages(imageGroups[1])}
+              {!fullWidthGallery && renderImages(imageGroups[1])}
             </EditorialSection>
 
-            <EditorialSection index="04" title={lang === 'ru' ? 'Ключевые решения' : 'Key design decisions'} fullWidthImages={fullWidthVideo ? renderImages(imageGroups[2]) : undefined}>
+            <EditorialSection index="04" title={lang === 'ru' ? 'Ключевые решения' : 'Key design decisions'} fullWidthImages={fullWidthGallery ? renderImages(imageGroups[2]) : undefined}>
               <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{content.solution}</p>
-              {!fullWidthVideo && renderImages(imageGroups[2])}
+              {!fullWidthGallery && renderImages(imageGroups[2])}
             </EditorialSection>
 
-            <EditorialSection index="05" title={caseData.slug === 'workenglish' ? (lang === 'ru' ? 'Интерфейс и адаптивность' : 'Interface & responsiveness') : t.casePage.uiDetails}>
+            <EditorialSection index="05" title={caseData.slug === 'workenglish' ? (lang === 'ru' ? 'Интерфейс и адаптивность' : 'Interface & responsiveness') : t.casePage.uiDetails} fullWidthImages={fullWidthGallery ? renderImages(imageGroups[3]) : undefined}>
               <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{content.uiDetails}</p>
-              {renderImages(imageGroups[3])}
+              {!fullWidthGallery && renderImages(imageGroups[3])}
             </EditorialSection>
 
             <EditorialSection index="06" title={t.casePage.outcome}>

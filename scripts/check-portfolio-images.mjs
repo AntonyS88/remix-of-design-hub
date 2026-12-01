@@ -30,14 +30,16 @@ try {
       assert(results.length > 0, 'No images on ' + route);
       assert(results.every(img => img.width > 0 && img.height > 0), JSON.stringify({route, viewport, failed: results.filter(img => !img.width || !img.height)}));
       console.log('PASS', viewport.width, route || 'home', results.length, 'decoded images');
-      if (route === 'case/mobile-app-concept') {
-        const screens = page.locator('[data-video-screen]');
-        assert.equal(await screens.count(), 6);
-        for (let i=0; i<6; i++) {
+      if (route === 'case/mobile-app-concept' || route === 'case/forex-trading-simulator') {
+        const video = route === 'case/mobile-app-concept';
+        const screens = page.locator(video ? '[data-video-screen]' : '[data-forex-screen]');
+        const expected = video ? 6 : 11;
+        assert.equal(await screens.count(), expected);
+        for (let i=0; i<expected; i++) {
           const screen = screens.nth(i);
           const bounds = await screen.boundingBox();
           const shell = await page.locator('main .layout-shell').boundingBox();
-          assert(bounds && shell && bounds.width >= shell.width * 0.98, 'Video image must fill content width: '+ JSON.stringify({bounds,shell}));
+          assert(bounds && shell && bounds.width >= shell.width * 0.98, 'Gallery image must fill content width: '+ JSON.stringify({bounds,shell}));
           await screen.click();
           const modal = page.getByRole('dialog');
           await modal.waitFor({state:'visible'});
@@ -45,7 +47,7 @@ try {
           assert(await img.evaluate(async el => {try { await el.decode(); return el.naturalWidth > 0; } catch { return false; }}), 'Broken modal screen '+i);
           await page.keyboard.press('Escape');
           await modal.waitFor({state:'hidden'});
-          console.log('PASS video screen and lightbox', i, viewport.width);
+          console.log('PASS full-width image and lightbox', route, i, viewport.width);
         }
       }
     }
