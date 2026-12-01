@@ -32,11 +32,12 @@ try {
       console.log('PASS', viewport.width, route || 'home', results.length, 'decoded images');
       if (route === 'case/mobile-app-concept') {
         const screens = page.locator('[data-video-screen]');
-        assert.equal(await screens.count(), 5);
-        for (let i=0; i<5; i++) {
+        assert.equal(await screens.count(), 6);
+        for (let i=0; i<6; i++) {
           const screen = screens.nth(i);
           const bounds = await screen.boundingBox();
-          assert(bounds && bounds.width >= (viewport.width >= 1000 ? 550 : 280), 'Video screen too small: '+ JSON.stringify(bounds));
+          const shell = await page.locator('main .layout-shell').boundingBox();
+          assert(bounds && shell && bounds.width >= shell.width * 0.98, 'Video image must fill content width: '+ JSON.stringify({bounds,shell}));
           await screen.click();
           const modal = page.getByRole('dialog');
           await modal.waitFor({state:'visible'});

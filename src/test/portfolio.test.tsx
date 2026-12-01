@@ -83,11 +83,12 @@ describe('portfolio case journeys', () => {
     expect(source).toHaveAttribute('width', '750');
     expect(source).toHaveAttribute('height', '950');
   });
-  it('renders five isolated AI video editor screens and opens the cropped preview', () => {
+  it('renders all six original AI video editor images and opens the gallery', () => {
     for (const lang of ['en', 'ru'] as const) {
       const { unmount } = renderCase('mobile-app-concept', lang);
       const content = cases.find(item => item.slug === 'mobile-app-concept')!.content[lang];
-      expect(content.gallery).toHaveLength(5);
+      expect(content.gallery).toHaveLength(6);
+      expect(new Set(content.gallery).size).toBe(6);
       const captions = content.galleryCaptions!;
       captions.forEach(caption => expect(screen.getByRole('button', { name: caption })).toBeInTheDocument());
       fireEvent.click(screen.getByRole('button', { name: captions[3] }));

@@ -12,8 +12,6 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { RemyCaseSections } from '@/components/RemyCaseSections';
-import { VideoCaseSections } from '@/components/VideoCaseSections';
-import { VideoScreen, VideoCaseCover } from '@/components/VideoScreen';
 import remyMobileCover from '@/assets/remy-v2/cover-mobile.svg';
 
 // Intrinsic sizes reserve space before the case cover has loaded.
@@ -42,10 +40,9 @@ interface ImageLightboxProps {
   labels: LightboxLabels;
   onClose: () => void;
   onNavigate: (index: number) => void;
-  videoScreens?: boolean;
 }
 
-function ImageLightbox({ images, captions, currentIndex, imageAlt, labels, onClose, onNavigate, videoScreens = false }: ImageLightboxProps) {
+function ImageLightbox({ images, captions, currentIndex, imageAlt, labels, onClose, onNavigate }: ImageLightboxProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const currentIndexRef = useRef(currentIndex);
@@ -121,11 +118,11 @@ function ImageLightbox({ images, captions, currentIndex, imageAlt, labels, onClo
       </button>
 
       <div className="flex max-h-full max-w-6xl flex-col items-center justify-center px-10 sm:px-16" onClick={(event) => event.stopPropagation()}>
-        {videoScreens ? <div className="max-h-[78vh] w-[min(82vw,40vh)]"><VideoScreen index={currentIndex} src={images[currentIndex]} alt={captions?.[currentIndex] || imageAlt} eager /></div> : <img
+        <img
           src={images[currentIndex]}
           alt={captions?.[currentIndex] || `${imageAlt} ${currentIndex + 1}`}
           className="max-h-[70vh] max-w-full rounded-xl object-contain"
-        />}
+        />
         {captions?.[currentIndex] && (
           <p className="mt-4 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
             {captions[currentIndex]}
@@ -164,7 +161,7 @@ function ImageLightbox({ images, captions, currentIndex, imageAlt, labels, onClo
   );
 }
 
-function EditorialSection({ index, title, children }: { index: string; title: string; children: ReactNode }) {
+function EditorialSection({ index, title, children, fullWidthImages }: { index: string; title: string; children: ReactNode; fullWidthImages?: ReactNode }) {
   return (
     <BlurFade><section className="grid gap-5 border-t border-border/70 py-10 sm:py-14 lg:grid-cols-12 lg:gap-6">
       <div className="lg:col-span-3">
@@ -172,6 +169,7 @@ function EditorialSection({ index, title, children }: { index: string; title: st
         <h2 className="text-xl font-semibold tracking-[-0.025em] text-foreground sm:text-2xl">{title}</h2>
       </div>
       <div className="min-w-0 lg:col-span-8 lg:col-start-5">{children}</div>
+      {fullWidthImages && <div className="min-w-0 lg:col-span-12">{fullWidthImages}</div>}
     </section></BlurFade>
   );
 }
@@ -249,16 +247,18 @@ export default function CasePage() {
   type Composition = { kind: 'full' | 'responsive' | 'sequence' | 'pair' | 'system'; indices: number[] };
   const compositions: Record<string, Composition[][]> = {
     workenglish: [[], [{ kind: 'responsive', indices: [3, 2] }], [{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [4] }]],
+    'mobile-app-concept': [[{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [3] }], [{ kind: 'full', indices: [2] }, { kind: 'full', indices: [4, 5] }], []],
     'forex-trading-simulator': [[{ kind: 'full', indices: [0, 1] }], [{ kind: 'full', indices: [2, 3] }], [{ kind: 'sequence', indices: [6, 7, 8, 9, 10] }], [{ kind: 'system', indices: [4, 5] }]],
   };
   const imageGroups = compositions[caseData.slug] ?? [[], [], [{ kind: 'full' as const, indices: content.gallery.map((_, index) => index) }], []];
+  const fullWidthVideo = caseData.slug === 'mobile-app-concept';
   const figure = (index: number) => {
     const image = content.gallery[index];
     const caption = content.galleryCaptions?.[index];
     return (
       <figure key={`${image}-${index}`} className="mb-8 min-w-0 break-inside-avoid sm:mb-6">
-        <button type="button" onClick={() => openLightbox(index)} className="block w-full overflow-hidden rounded-[var(--radius-visual)] bg-muted text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4" aria-label={caption || lightboxLabels.goTo(index + 1)}>
-          <img src={image} alt={caption || `${caseData.title[lang]} — ${index + 1}`} loading="lazy" decoding="async" className="h-auto w-full object-contain" />
+        <button type="button" data-video-screen={fullWidthVideo ? index : undefined} onClick={() => openLightbox(index)} className="block w-full overflow-hidden rounded-[var(--radius-visual)] bg-muted text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4" aria-label={caption || lightboxLabels.goTo(index + 1)}>
+          <img src={image} alt={caption || `${caseData.title[lang]} — ${index + 1}`} loading={fullWidthVideo ? 'eager' : 'lazy'} decoding="async" className="block h-auto w-full object-contain" />
         </button>
         {caption && <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">{caption}</figcaption>}
       </figure>
@@ -327,8 +327,8 @@ export default function CasePage() {
             </div>
           </header>
 
-          <figure className={cn("motion-intro motion-intro-later mt-10 overflow-hidden rounded-[var(--radius-visual)] bg-muted sm:mt-14", caseData.slug === 'workenglish' && "aspect-[750/950] sm:aspect-[16/9]", (caseData.slug === 'remy' || caseData.slug === 'mobile-app-concept') && 'aspect-[750/950] sm:aspect-[16/9]')}>
-            {caseData.slug === 'mobile-app-concept' ? <VideoCaseCover title={caseData.title[lang]} /> : <picture>
+          <figure className={cn("motion-intro motion-intro-later mt-10 overflow-hidden rounded-[var(--radius-visual)] bg-muted sm:mt-14", caseData.slug === 'workenglish' && "aspect-[750/950] sm:aspect-[16/9]", caseData.slug === 'remy' && 'aspect-[750/950] sm:aspect-[16/9]')}>
+            <picture>
             {caseData.slug === 'remy' && <source media="(max-width: 639px)" srcSet={remyMobileCover} width={750} height={950} />}
             {caseData.slug === 'workenglish' && <source media="(max-width: 639px)" srcSet={workEnglishMobile} width={750} height={950} />}
             <img
@@ -338,11 +338,11 @@ export default function CasePage() {
               height={coverSizes[caseData.slug]?.[1]}
               className="h-auto w-full object-contain"
             />
-            </picture>}
+            </picture>
           </figure>
 
           <div className="mt-16 sm:mt-20">
-            {caseData.slug === 'remy' ? <RemyCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'workenglish' ? <WorkEnglishCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'mobile-app-concept' ? <VideoCaseSections lang={lang} content={content} onOpen={openLightbox} /> : <>
+            {caseData.slug === 'remy' ? <RemyCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'workenglish' ? <WorkEnglishCaseSections lang={lang} content={content} onOpen={openLightbox} /> : <>
             <EditorialSection index="00" title={lang === 'ru' ? 'О проекте' : 'Project overview'}>
               <dl className="mt-8 grid grid-cols-2 gap-6 text-sm sm:grid-cols-3">
                 <div><dt className="text-muted-foreground">{lang === 'ru' ? 'Роль' : 'Role'}</dt><dd className="mt-1 font-semibold">{content.hero.role}</dd></div>
@@ -350,16 +350,16 @@ export default function CasePage() {
                 <div><dt className="text-muted-foreground">{lang === 'ru' ? 'Платформа' : 'Platform'}</dt><dd className="mt-1 font-semibold">{platforms[caseData.slug] ?? 'Web'}</dd></div>
               </dl>
             </EditorialSection>
-            <EditorialSection index="01" title={lang === 'ru' ? 'Проблема и гипотеза' : 'Problem & hypothesis'}>
+            <EditorialSection index="01" title={lang === 'ru' ? 'Проблема и гипотеза' : 'Problem & hypothesis'} fullWidthImages={fullWidthVideo ? renderImages(imageGroups[0]) : undefined}>
               <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{content.problem}</p>
-              {renderImages(imageGroups[0])}
+              {!fullWidthVideo && renderImages(imageGroups[0])}
             </EditorialSection>
 
             <EditorialSection index="02" title={t.casePage.role}>
               <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{content.role}</p>
             </EditorialSection>
 
-            <EditorialSection index="03" title={lang === 'ru' ? 'Процесс и сценарии' : 'Process & user flows'}>
+            <EditorialSection index="03" title={lang === 'ru' ? 'Процесс и сценарии' : 'Process & user flows'} fullWidthImages={fullWidthVideo ? renderImages(imageGroups[1]) : undefined}>
               <ol className="divide-y divide-border/70 border-y border-border/70">
                 {content.process.map((step, index) => (
                   <li key={step} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 py-4 text-sm leading-relaxed text-muted-foreground sm:grid-cols-[3rem_minmax(0,1fr)] sm:text-base">
@@ -368,12 +368,12 @@ export default function CasePage() {
                   </li>
                 ))}
               </ol>
-              {renderImages(imageGroups[1])}
+              {!fullWidthVideo && renderImages(imageGroups[1])}
             </EditorialSection>
 
-            <EditorialSection index="04" title={lang === 'ru' ? 'Ключевые решения' : 'Key design decisions'}>
+            <EditorialSection index="04" title={lang === 'ru' ? 'Ключевые решения' : 'Key design decisions'} fullWidthImages={fullWidthVideo ? renderImages(imageGroups[2]) : undefined}>
               <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">{content.solution}</p>
-              {renderImages(imageGroups[2])}
+              {!fullWidthVideo && renderImages(imageGroups[2])}
             </EditorialSection>
 
             <EditorialSection index="05" title={caseData.slug === 'workenglish' ? (lang === 'ru' ? 'Интерфейс и адаптивность' : 'Interface & responsiveness') : t.casePage.uiDetails}>
@@ -438,7 +438,6 @@ export default function CasePage() {
           labels={lightboxLabels}
           onClose={closeLightbox}
           onNavigate={setLightboxIndex}
-          videoScreens={caseData.slug === 'mobile-app-concept'}
         />
       )}
     </>

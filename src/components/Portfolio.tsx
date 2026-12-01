@@ -5,7 +5,6 @@ import { cases, type CaseStudy } from '@/config/cases';
 import type { Language } from '@/config/i18n';
 import { cn } from '@/lib/utils';
 import { BlurFade } from '@/components/magicui/blur-fade';
-import { VideoCaseCover } from '@/components/VideoScreen';
 
 interface ProjectCardProps {
   item: CaseStudy;
@@ -37,7 +36,7 @@ function ProjectCard({ item, lang, viewCase, featured = false }: ProjectCardProp
             editorial ? (item.slug === 'remy' ? 'aspect-[16/9]' : item.slug === 'workenglish' ? 'aspect-[16/9]' : (item.coverAspect ?? 'aspect-[16/9]')) : 'aspect-[14/11]'
           )}
         >
-          {item.slug === 'mobile-app-concept' ? <VideoCaseCover title={item.title[lang]} compact /> : <img
+          <img
             src={item.coverImage}
             alt={item.title[lang]}
             loading="lazy"
@@ -46,7 +45,7 @@ function ProjectCard({ item, lang, viewCase, featured = false }: ProjectCardProp
               'h-full w-full transition-transform duration-500 ease-out',
               'object-contain'
             )}
-          />}
+          />
         </div>
 
         <div className={cn('mt-5', editorial ? 'sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(18rem,0.62fr)] sm:gap-10' : 'flex flex-1 flex-col')}>
