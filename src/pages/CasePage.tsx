@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { RemyCaseSections } from '@/components/RemyCaseSections';
 import { VideoCaseSections } from '@/components/VideoCaseSections';
-import videoMobileCover from '@/assets/ai-video-v2/cover-mobile.svg';
+import { VideoScreen, VideoCaseCover } from '@/components/VideoScreen';
 import remyMobileCover from '@/assets/remy-v2/cover-mobile.svg';
 
 // Intrinsic sizes reserve space before the case cover has loaded.
@@ -21,7 +21,7 @@ const coverSizes: Record<string, readonly [number, number]> = {
   remy: [1672, 941],
   workenglish: [1672, 941],
   'operations-dashboard': [1024, 768],
-  'mobile-app-concept': [1600, 900],
+  'mobile-app-concept': [2000, 1571],
   'forex-trading-simulator': [1600, 1054],
 };
 
@@ -42,9 +42,10 @@ interface ImageLightboxProps {
   labels: LightboxLabels;
   onClose: () => void;
   onNavigate: (index: number) => void;
+  videoScreens?: boolean;
 }
 
-function ImageLightbox({ images, captions, currentIndex, imageAlt, labels, onClose, onNavigate }: ImageLightboxProps) {
+function ImageLightbox({ images, captions, currentIndex, imageAlt, labels, onClose, onNavigate, videoScreens = false }: ImageLightboxProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const currentIndexRef = useRef(currentIndex);
@@ -120,11 +121,11 @@ function ImageLightbox({ images, captions, currentIndex, imageAlt, labels, onClo
       </button>
 
       <div className="flex max-h-full max-w-6xl flex-col items-center justify-center px-10 sm:px-16" onClick={(event) => event.stopPropagation()}>
-        <img
+        {videoScreens ? <div className="w-[min(70vw,36vh)]"><VideoScreen index={currentIndex} src={images[currentIndex]} alt={captions?.[currentIndex] || imageAlt} eager /></div> : <img
           src={images[currentIndex]}
           alt={captions?.[currentIndex] || `${imageAlt} ${currentIndex + 1}`}
           className="max-h-[70vh] max-w-full rounded-xl object-contain"
-        />
+        />}
         {captions?.[currentIndex] && (
           <p className="mt-4 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
             {captions[currentIndex]}
@@ -327,8 +328,7 @@ export default function CasePage() {
           </header>
 
           <figure className={cn("motion-intro motion-intro-later mt-10 overflow-hidden rounded-[var(--radius-visual)] bg-muted sm:mt-14", caseData.slug === 'workenglish' && "aspect-[750/950] sm:aspect-[16/9]", (caseData.slug === 'remy' || caseData.slug === 'mobile-app-concept') && 'aspect-[750/950] sm:aspect-[16/9]')}>
-            <picture>
-            {caseData.slug === 'mobile-app-concept' && <source media="(max-width: 639px)" srcSet={videoMobileCover} width={750} height={950} />}
+            {caseData.slug === 'mobile-app-concept' ? <VideoCaseCover title={caseData.title[lang]} /> : <picture>
             {caseData.slug === 'remy' && <source media="(max-width: 639px)" srcSet={remyMobileCover} width={750} height={950} />}
             {caseData.slug === 'workenglish' && <source media="(max-width: 639px)" srcSet={workEnglishMobile} width={750} height={950} />}
             <img
@@ -338,7 +338,7 @@ export default function CasePage() {
               height={coverSizes[caseData.slug]?.[1]}
               className="h-auto w-full object-contain"
             />
-            </picture>
+            </picture>}
           </figure>
 
           <div className="mt-16 sm:mt-20">
@@ -438,6 +438,7 @@ export default function CasePage() {
           labels={lightboxLabels}
           onClose={closeLightbox}
           onNavigate={setLightboxIndex}
+          videoScreens={caseData.slug === 'mobile-app-concept'}
         />
       )}
     </>

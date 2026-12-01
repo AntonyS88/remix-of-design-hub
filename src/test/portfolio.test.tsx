@@ -92,7 +92,8 @@ describe('portfolio case journeys', () => {
       captions.forEach(caption => expect(screen.getByRole('button', { name: caption })).toBeInTheDocument());
       fireEvent.click(screen.getByRole('button', { name: captions[3] }));
       expect(screen.getByRole('dialog')).toBeInTheDocument();
-      expect(screen.getByRole('img', { name: captions[3] })).toHaveAttribute('src', content.gallery[3]);
+      expect(screen.getByRole('dialog').querySelector('img')).toHaveAttribute('src', content.gallery[3]);
+      expect(content.gallery.every(src => src.endsWith('.webp'))).toBe(true);
       fireEvent.keyDown(document, { key: 'Escape' });
       unmount();
     }

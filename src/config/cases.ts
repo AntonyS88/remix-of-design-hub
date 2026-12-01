@@ -1,9 +1,6 @@
-import aiVideoHero from '@/assets/ai-video-v2/cover.svg';
-import aiVideoSuggestion from '@/assets/ai-video-v2/suggestion.svg';
-import aiVideoVoice from '@/assets/ai-video-v2/voice.svg';
-import aiVideoProcessing from '@/assets/ai-video-v2/processing.svg';
-import aiVideoPreview from '@/assets/ai-video-v2/preview.svg';
-import aiVideoShare from '@/assets/ai-video-v2/share.svg';
+import aiVideoHero from '@/assets/ai-video-hero.webp';
+import aiVideoDesign from '@/assets/ai-video-design.webp';
+import aiVideoOutput from '@/assets/ai-video-output.webp';
 import { remyCase } from './remy-case';
 // Case studies content
 // Each case includes full content for the case page
@@ -238,7 +235,7 @@ export const cases: CaseStudy[] = [
         uiDetails: "Тёмный мобильный интерфейс использует один фиолетовый акцент, крупные CTA и сфокусированные состояния агента. Пользователь сохраняет контроль над результатом без сложного монтажного таймлайна.",
         outcome: "Сформирован целостный агентный сценарий: подготовительную работу берёт на себя AI, а пользователь сохраняет контроль над результатом, уточнением и публикацией без сложного таймлайна.",
         tools: ["Figma", "FigJam", "AI prototyping", "iOS HIG"],
-        gallery: [aiVideoSuggestion, aiVideoVoice, aiVideoProcessing, aiVideoPreview, aiVideoShare],
+        gallery: [aiVideoDesign, aiVideoDesign, aiVideoOutput, aiVideoOutput, aiVideoOutput],
         galleryCaptions: [
   "Проактивное предложение: агент предлагает собрать ролик из доступных видео.",
   "Голосовой режим: уточнение творческого намерения без монтажного таймлайна.",
@@ -268,7 +265,7 @@ export const cases: CaseStudy[] = [
         uiDetails: "A dark mobile UI with one purple accent, clear CTAs, and focused agent states. The experience preserves user control without exposing a complex timeline.",
         outcome: "The result is a coherent agentic concept: AI takes on the preparation work while the user keeps control over the result, refinement and publishing without a complex timeline.",
         tools: ["Figma", "FigJam", "AI prototyping", "iOS HIG"],
-        gallery: [aiVideoSuggestion, aiVideoVoice, aiVideoProcessing, aiVideoPreview, aiVideoShare],
+        gallery: [aiVideoDesign, aiVideoDesign, aiVideoOutput, aiVideoOutput, aiVideoOutput],
         galleryCaptions: [
   "Proactive suggestion: the agent offers to assemble a reel from available videos.",
   "Voice mode: refine creative intent without an editing timeline.",

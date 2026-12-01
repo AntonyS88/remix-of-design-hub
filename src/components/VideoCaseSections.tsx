@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { CaseContent } from '@/config/cases';
+import { VideoScreen } from '@/components/VideoScreen';
 
 const body = 'max-w-4xl text-base leading-relaxed text-muted-foreground sm:text-lg';
 const stage = 'mt-8 rounded-[var(--radius-visual)] bg-[#151520] px-4 py-7 text-[#f5f3ff] sm:px-8 sm:py-12 [background-image:radial-gradient(ellipse_at_50%_45%,#2c2146_0%,#151520_75%)]';
@@ -16,7 +17,7 @@ export function VideoCaseSections({ lang, content, onOpen }: { lang: 'ru' | 'en'
     tr('Предпросмотр и выбор','Preview and approval'),
     tr('Экспорт и публикация','Export and sharing')
   ];
-  const shot = (i: number) => <figure key={i} className="mx-auto w-full min-w-0 max-w-[400px]"><button type="button" onClick={() => onOpen(i)} aria-label={content.galleryCaptions?.[i]} className="block w-full overflow-hidden rounded-xl bg-[#151520] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a78bfa] focus-visible:ring-offset-4 focus-visible:ring-offset-[#151520]"><img src={content.gallery[i]} width={380} height={730} loading="lazy" decoding="async" alt={content.galleryCaptions?.[i] ?? ''} className="block h-auto w-full"/></button><figcaption className="mt-5"><h3 className="text-lg font-semibold">{states[i]}</h3><p className="mt-2 text-sm leading-relaxed text-[#c8c1db]">{content.galleryCaptions?.[i]}</p></figcaption></figure>;
+  const shot = (i: number) => <figure key={i} className="mx-auto w-full min-w-0 max-w-[400px]"><button type="button" onClick={() => onOpen(i)} aria-label={content.galleryCaptions?.[i]} className="block w-full overflow-hidden rounded-xl bg-[#151520] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a78bfa] focus-visible:ring-offset-4 focus-visible:ring-offset-[#151520]"><VideoScreen index={i} src={content.gallery[i]} alt={content.galleryCaptions?.[i] ?? ''} /></button><figcaption className="mt-5"><h3 className="text-lg font-semibold">{states[i]}</h3><p className="mt-2 text-sm leading-relaxed text-[#c8c1db]">{content.galleryCaptions?.[i]}</p></figcaption></figure>;
   const cards = [
     [tr('Инициатива агента','Agent initiative'),tr('Система предлагает начать с имеющихся материалов, а не с пустого монтажного проекта.','The system proposes starting with available media instead of an empty editing project.')],
     [tr('Намерение вместо настроек','Intent over settings'),tr('Голос и варианты стиля позволяют описать желаемый результат без последовательной настройки каждого параметра.','Voice and style options let users express the intended result without configuring each parameter.')],
