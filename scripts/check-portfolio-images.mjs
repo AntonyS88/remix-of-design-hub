@@ -1,0 +1,56 @@
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import assert from 'node:assert/strict';
+
+const base = process.env.VITE_BASE_PATH || '/';
+const origin = 'http://127.0.0.1:4173';
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], { stdio: 'inherit' });
+let browser;
+try {
+  for (let i = 0; i < 80; i++) {
+    try { if ((await fetch(origin + base)).ok) break; } catch {}
+    if (i === 79) throw new Error('Preview server did not start');
+    await new Promise(resolve => setTimeout(resolve, 250));
+  }
+  browser = await chromium.launch({headless: true});
+  for (const viewport of [{width:1440,height:1000},{width:390,height:844}]) {
+    const page = await browser.newPage({viewport});
+    await page.addInitScript(() => localStorage.setItem('portfolio-lang','en'));
+    for (const route of ['', 'case/remy', 'case/workenglish', 'case/mobile-app-concept', 'case/forex-trading-simulator']) {
+      await page.goto(origin + base + route);
+      await page.locator('main').waitFor({state:'visible'});
+      await page.locator('main img').first().waitFor({state:'attached'});
+      const results = await page.locator('main img').evaluateAll(async imgs => {
+        return Promise.all(imgs.map(async img => {
+          img.loading = 'eager';
+          try { await img.decode(); } catch {}
+          return {src: img.currentSrc || img.src, width: img.naturalWidth, height: img.naturalHeight};
+        }));
+      });
+      assert(results.length > 0, 'No images on ' + route);
+      assert(results.every(img => img.width > 0 && img.height > 0), JSON.stringify({route, viewport, failed: results.filter(img => !img.width || !img.height)}));
+      console.log('PASS', viewport.width, route || 'home', results.length, 'decoded images');
+      if (route === 'case/mobile-app-concept') {
+        const screens = page.locator('[data-video-screen]');
+        assert.equal(await screens.count(), 5);
+        for (let i=0; i<5; i++) {
+          const screen = screens.nth(i);
+          const bounds = await screen.boundingBox();
+          assert(bounds && bounds.width >= (viewport.width >= 1000 ? 550 : 280), 'Video screen too small: '+ JSON.stringify(bounds));
+          await screen.click();
+          const modal = page.getByRole('dialog');
+          await modal.waitFor({state:'visible'});
+          const img = modal.locator('img');
+          assert(await img.evaluate(async el => {try { await el.decode(); return el.naturalWidth > 0; } catch { return false; }}), 'Broken modal screen '+i);
+          await page.keyboard.press('Escape');
+          await modal.waitFor({state:'hidden'});
+          console.log('PASS video screen and lightbox', i, viewport.width);
+        }
+      }
+    }
+    await page.close();
+  }
+} finally {
+  if (browser) await browser.close();
+  server.kill();
+}

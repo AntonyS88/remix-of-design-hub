@@ -121,7 +121,7 @@ function ImageLightbox({ images, captions, currentIndex, imageAlt, labels, onClo
       </button>
 
       <div className="flex max-h-full max-w-6xl flex-col items-center justify-center px-10 sm:px-16" onClick={(event) => event.stopPropagation()}>
-        {videoScreens ? <div className="w-[min(70vw,36vh)]"><VideoScreen index={currentIndex} src={images[currentIndex]} alt={captions?.[currentIndex] || imageAlt} eager /></div> : <img
+        {videoScreens ? <div className="max-h-[78vh] w-[min(82vw,40vh)]"><VideoScreen index={currentIndex} src={images[currentIndex]} alt={captions?.[currentIndex] || imageAlt} eager /></div> : <img
           src={images[currentIndex]}
           alt={captions?.[currentIndex] || `${imageAlt} ${currentIndex + 1}`}
           className="max-h-[70vh] max-w-full rounded-xl object-contain"

@@ -39,6 +39,16 @@ jobs:
         env:
           VITE_BASE_PATH: /remix-of-design-hub/
 
+      - name: Install browser for image smoke test
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install chromium
+
+      - name: Check rendered portfolio images
+        run: node scripts/check-portfolio-images.mjs
+        env:
+          VITE_BASE_PATH: /remix-of-design-hub/
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

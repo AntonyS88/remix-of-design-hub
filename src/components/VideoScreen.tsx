@@ -14,7 +14,7 @@ const crops = [
 export function VideoScreen({ index, src, alt, eager = false }: { index: number; src?: string; alt: string; eager?: boolean }) {
   const crop = crops[index] ?? crops[0];
   return <span className="relative block w-full overflow-hidden bg-[#151520]" style={{ aspectRatio: crop.w + '/' + crop.h }}>
-    <img src={src ?? crop.source} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" className="absolute block h-auto max-w-none" style={{ width: (2000 / crop.w * 100) + '%', left: (-crop.x / crop.w * 100) + '%', top: (-crop.y / crop.h * 100) + '%', maxWidth: 'none', height: 'auto' }} />
+    <img src={src ?? crop.source} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" className="absolute block h-auto max-w-none" draggable={false} style={{ width: (2000 / crop.w * 100) + '%', left: (-crop.x / crop.w * 100) + '%', top: (-crop.y / crop.h * 100) + '%', maxWidth: 'none', height: 'auto', position: 'absolute' }} />
   </span>;
 }
 
