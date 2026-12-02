@@ -16,7 +16,7 @@ try {
   for (const viewport of [{width:1440,height:1000},{width:390,height:844}]) {
     const page = await browser.newPage({viewport});
     await page.addInitScript(() => localStorage.setItem('portfolio-lang','en'));
-    for (const route of ['', 'case/remy', 'case/workenglish', 'case/mobile-app-concept', 'case/forex-trading-simulator']) {
+    for (const route of ['', 'case/remy', 'case/workenglish', 'case/nvc', 'case/mobile-app-concept', 'case/forex-trading-simulator']) {
       await page.goto(origin + base + route);
       await page.locator('main').waitFor({state:'visible'});
       await page.locator('main img').first().waitFor({state:'attached'});
@@ -30,6 +30,20 @@ try {
       assert(results.length > 0, 'No images on ' + route);
       assert(results.every(img => img.width > 0 && img.height > 0), JSON.stringify({route, viewport, failed: results.filter(img => !img.width || !img.height)}));
       console.log('PASS', viewport.width, route || 'home', results.length, 'decoded images');
+      if (route === 'case/nvc') {
+        const tiles = page.locator('[data-nvc-image]');
+        assert.equal(await tiles.count(), 42);
+        for (const i of [0, 12, 24, 41]) {
+          await tiles.nth(i).click();
+          const modal = page.getByRole('dialog');
+          await modal.waitFor({state:'visible'});
+          assert(await modal.locator('img').evaluate(async el => {try {await el.decode();return el.naturalWidth>0;}catch{return false;}}));
+          await page.keyboard.press('Escape');
+          await modal.waitFor({state:'hidden'});
+        }
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'NVC horizontal overflow');
+        console.log('PASS NVC all images, sampled lightbox and responsive layout',viewport.width);
+      }
       if (route === 'case/mobile-app-concept' || route === 'case/forex-trading-simulator') {
         const video = route === 'case/mobile-app-concept';
         const screens = page.locator(video ? '[data-video-screen]' : '[data-forex-screen]');

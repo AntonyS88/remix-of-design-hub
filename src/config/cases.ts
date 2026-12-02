@@ -1,4 +1,5 @@
 import { remyCase } from './remy-case';
+import { nvcCase } from './nvc-case';
 // Case studies content
 // Each case includes full content for the case page
 // NOTE: Replace placeholder images with real case screenshots
@@ -86,6 +87,7 @@ export interface CaseContent {
 }
 
 export const cases: CaseStudy[] = [
+  nvcCase,
   {
     slug: 'workenglish',
     coverImage: workEnglishCover,

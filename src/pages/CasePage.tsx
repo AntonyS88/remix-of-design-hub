@@ -12,11 +12,13 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { RemyCaseSections } from '@/components/RemyCaseSections';
+import { NvcCaseSections } from '@/components/NvcCaseSections';
 import remyMobileCover from '@/assets/remy-v2/cover-mobile.svg';
 
 // Intrinsic sizes reserve space before the case cover has loaded.
 const coverSizes: Record<string, readonly [number, number]> = {
   remy: [1672, 941],
+  nvc: [1664, 802],
   workenglish: [1672, 941],
   'operations-dashboard': [1024, 768],
   'mobile-app-concept': [2000, 1571],
@@ -143,7 +145,7 @@ function ImageLightbox({ images, captions, currentIndex, imageAlt, labels, onClo
       </button>
 
       <div className="absolute bottom-2 left-1/2 flex w-full max-w-lg -translate-x-1/2 flex-wrap items-center justify-center">
-        {images.map((_, index) => (
+        {images.length > 20 ? <span className="rounded-full bg-muted px-4 py-2 text-sm tabular-nums" aria-live="polite">{currentIndex + 1} / {images.length}</span> : images.map((_, index) => (
           <button
             key={index}
             type="button"
@@ -270,7 +272,7 @@ export default function CasePage() {
       return <Layout key={`${item.kind}-${index}`}>{item.indices.map(figure)}</Layout>;
     })}</div>
   );
-  const order = ['remy', 'workenglish', 'mobile-app-concept', 'forex-trading-simulator'];
+  const order = ['remy', 'workenglish', 'nvc', 'mobile-app-concept', 'forex-trading-simulator'];
   const position = order.indexOf(caseData.slug);
   const nextCase = position >= 0 ? cases.find((item) => item.slug === order[(position + 1) % order.length]) : undefined;
   const platforms: Record<string, string> = { remy: 'Web / Mobile web', workenglish: 'Web / Mobile web', 'mobile-app-concept': 'Mobile / iOS concept', 'forex-trading-simulator': 'Mobile', 'operations-dashboard': 'Web' };
@@ -342,7 +344,7 @@ export default function CasePage() {
           </figure>
 
           <div className="mt-16 sm:mt-20">
-            {caseData.slug === 'remy' ? <RemyCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'workenglish' ? <WorkEnglishCaseSections lang={lang} content={content} onOpen={openLightbox} /> : <>
+            {caseData.slug === 'remy' ? <RemyCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'workenglish' ? <WorkEnglishCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'nvc' ? <NvcCaseSections lang={lang} content={content} onOpen={openLightbox} /> : <>
             <EditorialSection index="00" title={lang === 'ru' ? 'О проекте' : 'Project overview'}>
               <dl className="mt-8 grid grid-cols-2 gap-6 text-sm sm:grid-cols-3">
                 <div><dt className="text-muted-foreground">{lang === 'ru' ? 'Роль' : 'Role'}</dt><dd className="mt-1 font-semibold">{content.hero.role}</dd></div>

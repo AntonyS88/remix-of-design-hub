@@ -22,9 +22,9 @@ function renderCase(slug: string, lang: 'en' | 'ru') {
 }
 
 describe('portfolio case journeys', () => {
-  it('shows all four selected projects and independent product links', () => {
+  it('shows all five selected projects and independent product links', () => {
     render(<LanguageProvider><MemoryRouter><Portfolio /></MemoryRouter></LanguageProvider>);
-    for (const slug of ['remy', 'workenglish', 'mobile-app-concept', 'forex-trading-simulator']) {
+    for (const slug of ['remy', 'workenglish', 'nvc', 'mobile-app-concept', 'forex-trading-simulator']) {
       const item = cases.find((value) => value.slug === slug)!;
       expect(screen.getByRole('heading', { name: item.title.en })).toBeInTheDocument();
     }
@@ -33,7 +33,7 @@ describe('portfolio case journeys', () => {
     const card = screen.getByRole('img', { name: /WorkEnglish/i });
     expect(card.getAttribute('src')).toContain('cover');
   });
-  for (const slug of ['remy', 'workenglish', 'mobile-app-concept', 'forex-trading-simulator']) {
+  for (const slug of ['remy', 'workenglish', 'nvc', 'mobile-app-concept', 'forex-trading-simulator']) {
     for (const lang of ['en', 'ru'] as const) {
       it(`renders ${slug} case in ${lang}`, () => {
         renderCase(slug, lang);
@@ -96,6 +96,20 @@ describe('portfolio case journeys', () => {
       expect(screen.getByRole('dialog').querySelector('img')).toHaveAttribute('src', content.gallery[3]);
       expect(content.gallery.every(src => src.endsWith('.webp'))).toBe(true);
       fireEvent.keyDown(document, { key: 'Escape' });
+      unmount();
+    }
+  });
+  it('renders all NVC research and design materials in both locales', () => {
+    for (const lang of ['en', 'ru'] as const) {
+      const { unmount } = renderCase('nvc', lang);
+      const buttons = document.querySelectorAll<HTMLButtonElement>('[data-nvc-image]');
+      expect(buttons).toHaveLength(42);
+      for (const i of [0, 12, 41]) {
+        fireEvent.click(buttons[i]);
+        const dialog = screen.getByRole('dialog');
+        expect(dialog.querySelector('img')).toHaveAttribute('src', cases.find(c => c.slug === 'nvc')!.content[lang].gallery[i]);
+        fireEvent.keyDown(document, { key: 'Escape' });
+      }
       unmount();
     }
   });

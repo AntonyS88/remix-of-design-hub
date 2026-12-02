@@ -15,6 +15,7 @@ interface ProjectCardProps {
 
 const projectTypes: Record<string, { ru: string; en: string }> = {
   remy: { ru: 'Собственный продукт', en: 'Independent Product' },
+  nvc: { ru: 'B2B AI · 0→1 · до запуска', en: 'B2B AI · 0→1 · Pre-launch' },
   workenglish: { ru: 'Публичная бета', en: 'Public Beta' },
   'mobile-app-concept': { ru: 'Концепт Agentic UX', en: 'Agentic UX Concept' },
   'forex-trading-simulator': { ru: 'Редизайн продукта', en: 'Product Redesign' },
@@ -33,7 +34,7 @@ function ProjectCard({ item, lang, viewCase, featured = false }: ProjectCardProp
             'project-cover overflow-hidden rounded-[var(--radius-visual)] bg-muted ring-offset-background transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-4',
             item.slug === 'forex-trading-simulator' && 'bg-[#0c1220]',
             item.slug === 'mobile-app-concept' && 'bg-[#11111d]',
-            editorial ? (item.slug === 'remy' ? 'aspect-[16/9]' : item.slug === 'workenglish' ? 'aspect-[16/9]' : (item.coverAspect ?? 'aspect-[16/9]')) : 'aspect-[14/11]'
+            editorial ? (item.slug === 'remy' ? 'aspect-[16/9]' : item.slug === 'workenglish' ? 'aspect-[16/9]' : item.slug === 'nvc' ? 'aspect-[1664/802]' : (item.coverAspect ?? 'aspect-[16/9]')) : 'aspect-[14/11]'
           )}
         >
           <img
@@ -80,10 +81,10 @@ function ProjectCard({ item, lang, viewCase, featured = false }: ProjectCardProp
 
 export function Portfolio() {
   const { lang, t } = useLanguage();
-  const selectedCases = ['remy', 'workenglish', 'mobile-app-concept', 'forex-trading-simulator']
+  const selectedCases = ['remy', 'workenglish', 'nvc', 'mobile-app-concept', 'forex-trading-simulator']
     .map((slug) => cases.find((item) => item.slug === slug))
     .filter((item): item is CaseStudy => Boolean(item));
-  const [featured, secondFeatured, ...secondary] = selectedCases;
+  const [featured, secondFeatured, thirdFeatured, ...secondary] = selectedCases;
 
   if (!featured) return null;
 
@@ -102,6 +103,8 @@ export function Portfolio() {
         <BlurFade><ProjectCard item={featured} lang={lang} viewCase={t.cases.viewCase} featured /></BlurFade>
 
         {secondFeatured && <BlurFade className="mt-16 sm:mt-24"><ProjectCard item={secondFeatured} lang={lang} viewCase={t.cases.viewCase} featured /></BlurFade>}
+
+        {thirdFeatured && <BlurFade className="mt-16 sm:mt-24"><ProjectCard item={thirdFeatured} lang={lang} viewCase={t.cases.viewCase} featured /></BlurFade>}
 
         <div className="mt-16 grid gap-12 sm:mt-24 sm:grid-cols-2 sm:gap-6 lg:gap-10">
           {secondary.map((item, index) => (
