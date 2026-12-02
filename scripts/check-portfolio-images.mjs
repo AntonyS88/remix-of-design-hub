@@ -32,9 +32,13 @@ try {
       console.log('PASS', viewport.width, route || 'home', results.length, 'decoded images');
       if (route === 'case/nvc') {
         const tiles = page.locator('[data-nvc-image]');
-        assert.equal(await tiles.count(), 42);
-        for (const i of [0, 12, 24, 41]) {
-          await tiles.nth(i).click();
+        assert.equal(await tiles.count(), 21);
+        assert.equal(await page.locator('.nvc-collage').count(), 2);
+        assert.equal(await page.locator('[data-nvc-image="19"] img[src*="typography-collage-"]').count(), 1);
+        assert.equal(await page.locator('[data-nvc-image="20"] img[src*="components-collage-"]').count(), 1);
+        assert.equal(await page.locator('main img[src*="gallery-11-"]').count(), 0);
+        for (const i of [0, 12, 19, 20]) {
+          await page.locator(`[data-nvc-image="${i}"]`).click();
           const modal = page.getByRole('dialog');
           await modal.waitFor({state:'visible'});
           assert(await modal.locator('img').evaluate(async el => {try {await el.decode();return el.naturalWidth>0;}catch{return false;}}));
