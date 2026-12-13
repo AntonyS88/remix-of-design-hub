@@ -30,6 +30,21 @@ try {
       assert(results.length > 0, 'No images on ' + route);
       assert(results.every(img => img.width > 0 && img.height > 0), JSON.stringify({route, viewport, failed: results.filter(img => !img.width || !img.height)}));
       console.log('PASS', viewport.width, route || 'home', results.length, 'decoded images');
+      if (route === 'case/workenglish') {
+        const shots = page.locator('[data-we-image]');
+        assert.equal(await shots.count(), 12);
+        assert.equal(await page.locator('[data-we-image="0"] img[src*="today-light-1440-"]').count(), 1);
+        assert.equal(await page.locator('[data-we-image="11"] img[src*="today-dark-390-"]').count(), 1);
+        for (const i of [0, 4, 6, 8, 10, 11]) {
+          await page.locator(`[data-we-image="${i}"]`).click();
+          const modal = page.getByRole('dialog');
+          await modal.waitFor({state:'visible'});
+          assert(await modal.locator('img').evaluate(async el => {try {await el.decode();return el.naturalWidth>0;}catch{return false;}}));
+          await page.keyboard.press('Escape');
+          await modal.waitFor({state:'hidden'});
+        }
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'WorkEnglish horizontal overflow');
+      }
       if (route === 'case/nvc') {
         const tiles = page.locator('[data-nvc-image]');
         assert.equal(await tiles.count(), 21);

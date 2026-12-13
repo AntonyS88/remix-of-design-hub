@@ -7,18 +7,18 @@ import { nvcCase } from './nvc-case';
 import caseDashboard from '@/assets/case-operations-dashboard.jpg';
 import { workEnglishCopy } from '@/config/workenglish-copy';
 import workEnglishCover from '@/assets/workenglish-v2/cover-approved.webp';
-import workEnglishExplore from '@/assets/workenglish-explore.webp';
-import workEnglishReader from '@/assets/workenglish-reader-desktop.webp';
-import workEnglishProgress from '@/assets/workenglish-v2/progress-web.webp';
-import workEnglishListening from '@/assets/workenglish-v2/listening-final.webp';
-import workEnglishFeedback from '@/assets/workenglish-feedback.webp';
-import workEnglishPracticeMobile from '@/assets/workenglish-practice-mobile.webp';
-import weSprintMobile from '@/assets/workenglish-v2/sprint-mobile.webp';
-import weProgressMobile from '@/assets/workenglish-v2/progress-mobile.webp';
-import weExploreMobile from '@/assets/workenglish-v2/explore-mobile.webp';
-import wePhrasesMobile from '@/assets/workenglish-v2/phrases-mobile.webp';
-import wePracticeMobile from '@/assets/workenglish-v2/practice-mobile.webp';
-import weTodayMobile from '@/assets/workenglish-v2/today-mobile.webp';
+import weDec0 from '@/assets/workenglish-v2/today-light-1440.webp';
+import weDec1 from '@/assets/workenglish-v2/today-dark-1440.webp';
+import weDec2 from '@/assets/workenglish-v2/today-light-390.webp';
+import weDec3 from '@/assets/workenglish-v2/practice-light-1440.webp';
+import weDec4 from '@/assets/workenglish-v2/practice-light-390.webp';
+import weDec5 from '@/assets/workenglish-v2/words-light-1440.webp';
+import weDec6 from '@/assets/workenglish-v2/words-light-390.webp';
+import weDec7 from '@/assets/workenglish-v2/materials-light-1440.webp';
+import weDec8 from '@/assets/workenglish-v2/materials-light-390.webp';
+import weDec9 from '@/assets/workenglish-v2/progress-light-1440.webp';
+import weDec10 from '@/assets/workenglish-v2/progress-light-390.webp';
+import weDec11 from '@/assets/workenglish-v2/today-dark-390.webp';
 import aiVideoHero from '@/assets/ai-video-hero.webp';
 import aiVideoProblem from '@/assets/ai-video-problem.webp';
 import aiVideoResearch from '@/assets/ai-video-research.webp';
@@ -107,12 +107,12 @@ export const cases: CaseStudy[] = [
         uiDetails: 'Дизайн-система на основе shadcn/ui: семантические токены, нейтральные поверхности, индиго-акцент и состояния учебной обратной связи. Адаптивный интерфейс удерживает внимание на текущем задании.',
         outcome: workEnglishCopy.ru.outcome,
         outcomeDetails: [
-          { title: 'Работает сейчас', description: 'Today, Sprint, задания с обратной связью, аудирование и Explore. Учебный прогресс хранится локально в браузере.' },
+          { title: 'Работает сейчас', description: 'Сегодня, Практика, Фразы, Материалы, Прогресс и ежедневный Sprint. Учебный прогресс хранится локально в браузере.' },
           { title: 'Следующие итерации', description: 'Дальнейшее развитие повторения и персонализации; синхронизация между устройствами, AI-обратная связь и разговорная практика остаются планами.' },
         ],
         tools: ['Product Design', 'UX', 'Design System', 'AI coding agents'],
-        gallery: [workEnglishListening, workEnglishFeedback, workEnglishPracticeMobile, workEnglishExplore, workEnglishReader, workEnglishProgress, weSprintMobile, weProgressMobile, weExploreMobile, wePhrasesMobile, wePracticeMobile, weTodayMobile],
-        galleryCaptions: ['Аудирование связывает распознавание рабочей фразы с выбором ответа и управлением скоростью.', 'Обратная связь сразу показывает ответ, перевод и возможность прослушать пример.', 'Мобильный Sprint удерживает одну задачу и выбранный ответ в фокусе.', 'Explore помогает выбрать материал по интересующей теме и уровню.', 'Чтение объединяет профессиональный контекст, перевод и прослушивание.', 'Progress: недельная цель, результаты проверенных заданий и сигналы для повторения.', "Письменный Sprint: ответ на рабочую ситуацию с заданной английской фразой.", "Progress на телефоне: серия занятий, недельная цель и активность за последние семь дней.", "Explore на телефоне: материалы с уровнем, длительностью и тематикой.", "Библиотека фраз: сохранённые выражения, озвучивание и статус повторения.", "Practice: аудирование живой речи, быстрая практика, работа над ошибками и грамматика.", "Today: продолжение ежедневного Sprint и отдельной незавершённой практики."],
+        gallery: [weDec0, weDec1, weDec2, weDec3, weDec4, weDec5, weDec6, weDec7, weDec8, weDec9, weDec10, weDec11],
+        galleryCaptions: ["Сегодня: ежедневный Sprint, недельная цель и дополнительная практика.","Сегодня в тёмной теме — веб-версия.","Сегодня на телефоне — светлая тема.","Практика: тренировки и английский для жизни.","Практика на телефоне: выбор режима обучения.","Фразы: повторение и сохранённые выражения.","Фразы на телефоне.","Материалы: тематическое чтение и аудирование.","Материалы на телефоне.","Прогресс: недельная цель, история занятий и сигналы для повторения.","Прогресс на телефоне.","Сегодня на телефоне — тёмная тема."],
         galleryLayout: 'screens',
       },
       en: {
@@ -124,12 +124,12 @@ export const cases: CaseStudy[] = [
         uiDetails: 'A shadcn/ui-based design system combines semantic tokens, neutral surfaces, an indigo accent and learning feedback states. Responsive layouts keep attention on the current exercise.',
         outcome: workEnglishCopy.en.outcome,
         outcomeDetails: [
-          { title: 'Currently working', description: 'Today, Sprint, feedback exercises, listening and Explore are live. Learning progress is stored locally in the browser.' },
+          { title: 'Currently working', description: 'Today, Practice, Phrases, Materials, Progress and daily Sprint are live. Learning progress is stored locally in the browser.' },
           { title: 'Next product iterations', description: 'Further improvements to review and personalisation; cross-device sync, AI feedback and speaking practice remain planned.' },
         ],
         tools: ['Product Design', 'UX', 'Design System', 'AI coding agents'],
-        gallery: [workEnglishListening, workEnglishFeedback, workEnglishPracticeMobile, workEnglishExplore, workEnglishReader, workEnglishProgress, weSprintMobile, weProgressMobile, weExploreMobile, wePhrasesMobile, wePracticeMobile, weTodayMobile],
-        galleryCaptions: ['Listening combines recognition of a work phrase with answer choices and playback speed controls.', 'Feedback makes the answer, translation and audio example immediately available.', 'The mobile Sprint keeps one task and the selected answer in focus.', 'Explore helps learners choose material by topic and level.', 'Reading brings work-related content, translations and listening together.', 'Progress: weekly goal, verified exercise results and review signals.', "Written Sprint: respond to a workplace situation using a target English phrase.", "Mobile Progress: practice streak, weekly goal and activity over the last seven days.", "Mobile Explore: materials with difficulty, duration and topic.", "Phrase library: saved expressions, audio playback and review status.", "Practice: natural speech, quick practice, error review and grammar.", "Today: resume the daily Sprint and a separate unfinished practice session."],
+        gallery: [weDec0, weDec1, weDec2, weDec3, weDec4, weDec5, weDec6, weDec7, weDec8, weDec9, weDec10, weDec11],
+        galleryCaptions: ["Today: daily Sprint, weekly goal and additional practice.","Today in dark mode — desktop web.","Today on mobile — light mode.","Practice: training modes and everyday English.","Practice on mobile: choose a learning mode.","Phrases: review and saved expressions.","Phrases on mobile.","Materials: thematic reading and listening.","Materials on mobile.","Progress: weekly goal, learning history and review signals.","Progress on mobile.","Today on mobile — dark mode."],
         galleryLayout: 'screens',
       },
     },

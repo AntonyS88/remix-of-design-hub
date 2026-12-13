@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { cases, getCaseBySlug } from '@/config/cases';
-import workEnglishMobile from '@/assets/workenglish-v2/cover-mobile.svg';
+import workEnglishMobile from '@/assets/workenglish-v2/cover-mobile-dec.webp';
 import { WorkEnglishCaseSections } from '@/components/WorkEnglishCaseSections';
 import { siteConfig } from '@/config/site.config';
 import { Header } from '@/components/Header';
