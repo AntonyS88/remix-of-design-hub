@@ -34,8 +34,10 @@ try {
         const shots = page.locator('[data-we-image]');
         assert.equal(await shots.count(), 12);
         assert.equal(await page.locator('[data-we-image="0"] img[src*="today-light-1440-"]').count(), 1);
-        assert.equal(await page.locator('[data-we-image="11"] img[src*="today-dark-390-"]').count(), 1);
-        for (const i of [0, 4, 6, 8, 10, 11]) {
+        for (const [index, name] of Object.entries({"1":"today-web-latest","3":"practice-web-latest","4":"practice-phone-latest","5":"phrases-web-latest","6":"phrases-phone-latest","7":"materials-web-latest","8":"materials-phone-latest","9":"progress-web-latest","10":"progress-phone-latest","11":"today-phone-latest"})) {
+          assert.equal(await page.locator(`[data-we-image="${index}"] img[src*="${name}-"]`).count(), 1);
+        }
+        for (const i of [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
           await page.locator(`[data-we-image="${i}"]`).click();
           const modal = page.getByRole('dialog');
           await modal.waitFor({state:'visible'});

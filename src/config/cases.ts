@@ -6,19 +6,19 @@ import { nvcCase } from './nvc-case';
 
 import caseDashboard from '@/assets/case-operations-dashboard.jpg';
 import { workEnglishCopy } from '@/config/workenglish-copy';
-import workEnglishCover from '@/assets/workenglish-v2/cover-approved.webp';
+import workEnglishCover from '@/assets/workenglish-v2/cover-latest.webp';
 import weDec0 from '@/assets/workenglish-v2/today-light-1440.webp';
-import weDec1 from '@/assets/workenglish-v2/today-dark-1440.webp';
+import weDec1 from '@/assets/workenglish-v2/today-web-latest.webp';
 import weDec2 from '@/assets/workenglish-v2/today-light-390.webp';
-import weDec3 from '@/assets/workenglish-v2/practice-light-1440.webp';
-import weDec4 from '@/assets/workenglish-v2/practice-light-390.webp';
-import weDec5 from '@/assets/workenglish-v2/words-light-1440.webp';
-import weDec6 from '@/assets/workenglish-v2/words-light-390.webp';
-import weDec7 from '@/assets/workenglish-v2/materials-light-1440.webp';
-import weDec8 from '@/assets/workenglish-v2/materials-light-390.webp';
-import weDec9 from '@/assets/workenglish-v2/progress-light-1440.webp';
-import weDec10 from '@/assets/workenglish-v2/progress-light-390.webp';
-import weDec11 from '@/assets/workenglish-v2/today-dark-390.webp';
+import weDec3 from '@/assets/workenglish-v2/practice-web-latest.webp';
+import weDec4 from '@/assets/workenglish-v2/practice-phone-latest.webp';
+import weDec5 from '@/assets/workenglish-v2/phrases-web-latest.webp';
+import weDec6 from '@/assets/workenglish-v2/phrases-phone-latest.webp';
+import weDec7 from '@/assets/workenglish-v2/materials-web-latest.webp';
+import weDec8 from '@/assets/workenglish-v2/materials-phone-latest.webp';
+import weDec9 from '@/assets/workenglish-v2/progress-web-latest.webp';
+import weDec10 from '@/assets/workenglish-v2/progress-phone-latest.webp';
+import weDec11 from '@/assets/workenglish-v2/today-phone-latest.webp';
 import aiVideoHero from '@/assets/ai-video-hero.webp';
 import aiVideoProblem from '@/assets/ai-video-problem.webp';
 import aiVideoResearch from '@/assets/ai-video-research.webp';
@@ -112,7 +112,7 @@ export const cases: CaseStudy[] = [
         ],
         tools: ['Product Design', 'UX', 'Design System', 'AI coding agents'],
         gallery: [weDec0, weDec1, weDec2, weDec3, weDec4, weDec5, weDec6, weDec7, weDec8, weDec9, weDec10, weDec11],
-        galleryCaptions: ["Сегодня: ежедневный Sprint, недельная цель и дополнительная практика.","Сегодня в тёмной теме — веб-версия.","Сегодня на телефоне — светлая тема.","Практика: тренировки и английский для жизни.","Практика на телефоне: выбор режима обучения.","Фразы: повторение и сохранённые выражения.","Фразы на телефоне.","Материалы: тематическое чтение и аудирование.","Материалы на телефоне.","Прогресс: недельная цель, история занятий и сигналы для повторения.","Прогресс на телефоне.","Сегодня на телефоне — тёмная тема."],
+        galleryCaptions: ["Сегодня — светлая тема, веб-версия.","Сегодня в тёмной теме — веб-версия.","Сегодня на телефоне — светлая тема.","Практика: тренировки и английский для жизни.","Практика на телефоне: выбор режима обучения.","Фразы: повторение и сохранённые выражения.","Фразы на телефоне.","Материалы: тематическое чтение и аудирование.","Материалы на телефоне.","Прогресс: недельная цель, история занятий и сигналы для повторения.","Прогресс на телефоне.","Сегодня на телефоне — тёмная тема."],
         galleryLayout: 'screens',
       },
       en: {
@@ -129,7 +129,7 @@ export const cases: CaseStudy[] = [
         ],
         tools: ['Product Design', 'UX', 'Design System', 'AI coding agents'],
         gallery: [weDec0, weDec1, weDec2, weDec3, weDec4, weDec5, weDec6, weDec7, weDec8, weDec9, weDec10, weDec11],
-        galleryCaptions: ["Today: daily Sprint, weekly goal and additional practice.","Today in dark mode — desktop web.","Today on mobile — light mode.","Practice: training modes and everyday English.","Practice on mobile: choose a learning mode.","Phrases: review and saved expressions.","Phrases on mobile.","Materials: thematic reading and listening.","Materials on mobile.","Progress: weekly goal, learning history and review signals.","Progress on mobile.","Today on mobile — dark mode."],
+        galleryCaptions: ["Today — light theme, desktop web.","Today in dark mode — desktop web.","Today on mobile — light mode.","Practice: training modes and everyday English.","Practice on mobile: choose a learning mode.","Phrases: review and saved expressions.","Phrases on mobile.","Materials: thematic reading and listening.","Materials on mobile.","Progress: weekly goal, learning history and review signals.","Progress on mobile.","Today on mobile — dark mode."],
         galleryLayout: 'screens',
       },
     },
