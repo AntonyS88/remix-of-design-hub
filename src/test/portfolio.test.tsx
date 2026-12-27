@@ -22,9 +22,9 @@ function renderCase(slug: string, lang: 'en' | 'ru') {
 }
 
 describe('portfolio case journeys', () => {
-  it('shows all five selected projects and independent product links', () => {
+  it('shows all six selected projects and independent product links', () => {
     render(<LanguageProvider><MemoryRouter><Portfolio /></MemoryRouter></LanguageProvider>);
-    for (const slug of ['remy', 'workenglish', 'nvc', 'mobile-app-concept', 'forex-trading-simulator']) {
+    for (const slug of ['remy', 'workenglish', 'nvc', 'mobile-app-concept', 'forex-trading-simulator', 'igaming-game-search']) {
       const item = cases.find((value) => value.slug === slug)!;
       expect(screen.getByRole('heading', { name: item.title.en })).toBeInTheDocument();
     }
@@ -33,7 +33,7 @@ describe('portfolio case journeys', () => {
     const card = screen.getByRole('img', { name: /WorkEnglish/i });
     expect(card.getAttribute('src')).toContain('cover');
   });
-  for (const slug of ['remy', 'workenglish', 'nvc', 'mobile-app-concept', 'forex-trading-simulator']) {
+  for (const slug of ['remy', 'workenglish', 'nvc', 'mobile-app-concept', 'forex-trading-simulator', 'igaming-game-search']) {
     for (const lang of ['en', 'ru'] as const) {
       it(`renders ${slug} case in ${lang}`, () => {
         renderCase(slug, lang);
@@ -46,7 +46,8 @@ describe('portfolio case journeys', () => {
   }
   it('keeps focus in the lightbox when navigating and restores the initiating control on close', () => {
     renderCase('workenglish', 'en');
-    const trigger = screen.getByRole('button', { name: /Feedback makes the answer/ });
+    const caption = cases.find(item=>item.slug==='workenglish')!.content.en.galleryCaptions![4];
+    const trigger = screen.getByRole('button', { name: caption });
     trigger.focus(); fireEvent.click(trigger);
     const next = screen.getByRole('button', { name: 'Next image' });
     next.focus(); fireEvent.click(next);
@@ -103,12 +104,34 @@ describe('portfolio case journeys', () => {
     for (const lang of ['en', 'ru'] as const) {
       const { unmount } = renderCase('nvc', lang);
       const buttons = document.querySelectorAll<HTMLButtonElement>('[data-nvc-image]');
-      expect(buttons).toHaveLength(42);
-      for (const i of [0, 12, 41]) {
+      expect(buttons).toHaveLength(21);
+      for (const i of [0, 12, 20]) {
         fireEvent.click(buttons[i]);
         const dialog = screen.getByRole('dialog');
         expect(dialog.querySelector('img')).toHaveAttribute('src', cases.find(c => c.slug === 'nvc')!.content[lang].gallery[i]);
         fireEvent.keyDown(document, { key: 'Escape' });
+      }
+      unmount();
+    }
+  });
+  it('shows iGaming as a separate section with its case link', () => {
+    render(<LanguageProvider><MemoryRouter><Portfolio /></MemoryRouter></LanguageProvider>);
+    const section = screen.getByRole('region', {name:'iGaming'});
+    expect(section.querySelector('a')).toHaveAttribute('href','/case/igaming-game-search');
+  });
+  it('renders 16 original iGaming screen mockups and 6 research assets, all with lightbox access', () => {
+    for (const lang of ['en','ru'] as const) {
+      const {unmount}=renderCase('igaming-game-search',lang);
+      const data=cases.find(item=>item.slug==='igaming-game-search')!.content[lang];
+      expect(data.gallery).toHaveLength(22);
+      expect(new Set(data.gallery).size).toBe(22);
+      const tiles=document.querySelectorAll<HTMLButtonElement>('[data-igaming-image]');
+      expect(tiles).toHaveLength(22);
+      for(const n of [0,12,15,21]){
+        const b=document.querySelector<HTMLButtonElement>(`[data-igaming-image="${n}"]`)!;
+        fireEvent.click(b);
+        expect(screen.getByRole('dialog').querySelector('img')).toHaveAttribute('src',data.gallery[n]);
+        fireEvent.keyDown(document,{key:'Escape'});
       }
       unmount();
     }

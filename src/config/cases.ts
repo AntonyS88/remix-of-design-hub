@@ -1,3 +1,4 @@
+import { igamingCase } from './igaming-case';
 import { remyCase } from './remy-case';
 import { nvcCase } from './nvc-case';
 // Case studies content
@@ -87,6 +88,7 @@ export interface CaseContent {
 }
 
 export const cases: CaseStudy[] = [
+  igamingCase,
   nvcCase,
   {
     slug: 'workenglish',

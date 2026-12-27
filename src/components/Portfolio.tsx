@@ -14,6 +14,7 @@ interface ProjectCardProps {
 }
 
 const projectTypes: Record<string, { ru: string; en: string }> = {
+  'igaming-game-search': { ru: 'Дизайн-концепция', en: 'Design concept' },
   remy: { ru: 'Собственный продукт', en: 'Independent Product' },
   nvc: { ru: 'B2B AI · 0→1 · до запуска', en: 'B2B AI · 0→1 · Pre-launch' },
   workenglish: { ru: 'Публичная бета', en: 'Public Beta' },
@@ -85,6 +86,7 @@ export function Portfolio() {
     .map((slug) => cases.find((item) => item.slug === slug))
     .filter((item): item is CaseStudy => Boolean(item));
   const [featured, secondFeatured, thirdFeatured, ...secondary] = selectedCases;
+  const igamingCases = cases.filter(item => item.tags.includes('iGaming'));
 
   if (!featured) return null;
 
@@ -96,7 +98,7 @@ export function Portfolio() {
             {t.cases.title}
           </h2>
           <span className="hidden text-xs font-semibold tracking-[0.16em] text-muted-foreground sm:block" aria-hidden="true">
-            01—{String(selectedCases.length).padStart(2, '0')}
+            01—{String(selectedCases.length + igamingCases.length).padStart(2, '0')}
           </span>
         </div>
 
@@ -113,6 +115,13 @@ export function Portfolio() {
             </BlurFade>
           ))}
         </div>
+        {igamingCases.length > 0 && <section id="igaming" className="mt-20 scroll-mt-24 border-t border-border/70 pt-10 sm:mt-28 sm:pt-14" aria-labelledby="igaming-title">
+          <div className="mb-8 flex items-baseline justify-between gap-4">
+            <h2 id="igaming-title" className="section-heading text-foreground">iGaming</h2>
+            <span className="text-xs text-muted-foreground">{lang === 'ru' ? 'Отраслевые проекты' : 'Industry projects'}</span>
+          </div>
+          {igamingCases.map(item => <BlurFade key={item.slug} className="mb-12 last:mb-0"><ProjectCard item={item} lang={lang} viewCase={t.cases.viewCase} featured /></BlurFade>)}
+        </section>}
       </div>
     </section>
   );

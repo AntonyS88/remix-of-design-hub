@@ -12,11 +12,11 @@ try {
     if (i === 79) throw new Error('Preview server did not start');
     await new Promise(resolve => setTimeout(resolve, 250));
   }
-  browser = await chromium.launch({headless: true});
+  browser = await chromium.launch({headless: true, ...(process.env.PORTFOLIO_CHROMIUM ? {executablePath:process.env.PORTFOLIO_CHROMIUM,args:['--no-sandbox']} : {})});
   for (const viewport of [{width:1440,height:1000},{width:390,height:844}]) {
     const page = await browser.newPage({viewport});
     await page.addInitScript(() => localStorage.setItem('portfolio-lang','en'));
-    for (const route of ['', 'case/remy', 'case/workenglish', 'case/nvc', 'case/mobile-app-concept', 'case/forex-trading-simulator']) {
+    for (const route of ['', 'case/remy', 'case/workenglish', 'case/nvc', 'case/mobile-app-concept', 'case/forex-trading-simulator', 'case/igaming-game-search']) {
       await page.goto(origin + base + route);
       await page.locator('main').waitFor({state:'visible'});
       await page.locator('main img').first().waitFor({state:'attached'});
@@ -46,6 +46,19 @@ try {
           await modal.waitFor({state:'hidden'});
         }
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'WorkEnglish horizontal overflow');
+      }
+      if (route === 'case/igaming-game-search') {
+        const screens = page.locator('[data-igaming-image]');
+        assert.equal(await screens.count(), 22);
+        for (const i of [0, 12, 15, 21]) {
+          await page.locator(`[data-igaming-image="${i}"]`).click();
+          const modal = page.getByRole('dialog');
+          await modal.waitFor({state:'visible'});
+          assert(await modal.locator('img').evaluate(async img => {await img.decode();return img.naturalWidth>0;}));
+          await page.keyboard.press('Escape');
+          await modal.waitFor({state:'hidden'});
+        }
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'iGaming horizontal overflow');
       }
       if (route === 'case/nvc') {
         const tiles = page.locator('[data-nvc-image]');
