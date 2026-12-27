@@ -1,7 +1,7 @@
 export const workEnglishCopy = {
   "ru": {
     "title": "WorkEnglish — английский, который нужен в работе",
-    "summary": "Собственный образовательный продукт для практики рабочего английского, запоминания фраз и работы над повторяющимися ошибками.",
+    "summary": "Собственный продукт для изучения рабочего английского, практики диалогов и повторения фраз.",
     "problem": "Я начал WorkEnglish с собственной проблемы: можно понимать английский и знать грамматику, но теряться, когда нужно объяснить решение, ответить на вопрос на собеседовании или обсудить задачу с коллегой. Гипотеза продукта — сделать короткую практику релевантной реальным рабочим ситуациям и использовать ошибки как сигналы для следующих занятий.",
     "role": "Я отвечаю за продуктовую стратегию, учебную модель, приоритеты MVP, информационную архитектуру, UX/UI и дизайн-систему. С помощью AI coding agents реализую и проверяю решения, сохраняя контроль над логикой обучения и качеством обратной связи.",
     "process": [
@@ -17,7 +17,7 @@ export const workEnglishCopy = {
   },
   "en": {
     "title": "WorkEnglish — English you need at work",
-    "summary": "An independent learning product for workplace English practice, phrase retrieval and recurring mistakes.",
+    "summary": "An independent product for workplace English, conversation practice and phrase review.",
     "problem": "WorkEnglish started with my own challenge: understanding English and knowing grammar does not always mean being able to explain a decision, answer an interview question or discuss a task with a colleague. The product hypothesis is to make short practice relevant to real work situations and use mistakes as signals for future sessions.",
     "role": "I own product strategy, the learning model, MVP priorities, information architecture, UX/UI and design system. I use AI coding agents to implement and verify decisions while retaining control of learning logic and feedback quality.",
     "process": [
