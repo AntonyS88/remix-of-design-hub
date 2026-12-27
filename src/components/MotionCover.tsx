@@ -3,15 +3,17 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 interface MotionCoverProps {
   className: string;
   preview?: string;
+  transitionName?: string;
   children: ReactNode;
 }
 
 /** The cover remains the accessible link image. Media starts only after intentional mouse hover. */
-export function MotionCover({ className, preview, children }: MotionCoverProps) {
+export function MotionCover({ className, preview, transitionName, children }: MotionCoverProps) {
   const [active, setActive] = useState(false);
   const [playing, setPlaying] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const cover = useRef<HTMLDivElement>(null);
 
   const stop = useCallback(() => {
     if (timer.current !== null) {
@@ -39,6 +41,13 @@ export function MotionCover({ className, preview, children }: MotionCoverProps) 
     };
   }, [stop]);
 
+  useEffect(() => {
+    if (!preview || !cover.current || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => { if (entry && !entry.isIntersecting) stop(); });
+    observer.observe(cover.current);
+    return () => observer.disconnect();
+  }, [preview, stop]);
+
   const start = (pointerType: string) => {
     if (!preview || pointerType !== 'mouse' || active || timer.current !== null ||
         typeof window.matchMedia !== 'function' ||
@@ -53,7 +62,9 @@ export function MotionCover({ className, preview, children }: MotionCoverProps) 
 
   return (
     <div
+      ref={cover}
       className={className + ' relative'}
+      style={transitionName ? { viewTransitionName: transitionName } : undefined}
       data-motion-cover={preview ? '' : undefined}
       onPointerEnter={(event) => start(event.pointerType)}
       onPointerLeave={stop}

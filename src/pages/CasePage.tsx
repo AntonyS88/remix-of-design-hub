@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
+import { caseTransitionName, usePortfolioTransition } from '@/hooks/usePortfolioTransition';
 import { cases, getCaseBySlug } from '@/config/cases';
 import workEnglishMobile from '@/assets/workenglish-v2/cover-phone-latest.webp';
 import { WorkEnglishCaseSections } from '@/components/WorkEnglishCaseSections';
@@ -191,9 +192,10 @@ export default function CasePage() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const caseData = getCaseBySlug(slug || '');
+  const animate = usePortfolioTransition();
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [slug]);
 
   useEffect(() => {
@@ -301,7 +303,7 @@ export default function CasePage() {
             {t.casePage.back}
           </Link>
 
-          <header className="motion-intro mt-10 grid gap-8 sm:mt-12 lg:grid-cols-12 lg:items-start lg:gap-x-6">
+          <header className="mt-10 grid gap-8 sm:mt-12 lg:grid-cols-12 lg:items-start lg:gap-x-6">
             <div className="lg:col-span-7">
               <p className="eyebrow mb-5">
                 {caseData.tags.join(' · ')}
@@ -331,7 +333,7 @@ export default function CasePage() {
             </div>
           </header>
 
-          <figure className={cn("motion-intro motion-intro-later mt-10 overflow-hidden rounded-[var(--radius-visual)] bg-muted sm:mt-14", caseData.slug === 'workenglish' && "aspect-[750/950] sm:aspect-[16/9]", caseData.slug === 'remy' && 'aspect-[750/950] sm:aspect-[16/9]')}>
+          <figure style={{viewTransitionName: caseTransitionName(caseData.slug)}} className={cn("mt-10 overflow-hidden rounded-[var(--radius-visual)] bg-muted sm:mt-14", caseData.slug === 'workenglish' && "portrait-case-cover aspect-[750/950] sm:aspect-[16/9]", caseData.slug === 'remy' && 'portrait-case-cover aspect-[750/950] sm:aspect-[16/9]')}>
             <picture>
             {caseData.slug === 'remy' && <source media="(max-width: 639px)" srcSet={remyMobileCover} width={750} height={950} />}
             {caseData.slug === 'workenglish' && <source media="(max-width: 639px)" srcSet={workEnglishMobile} width={750} height={950} />}
@@ -412,7 +414,7 @@ export default function CasePage() {
             </>}
             {nextCase && <nav aria-label={lang === 'ru' ? 'Следующий проект' : 'Next project'} className="border-t border-border/70 py-10">
               <p className="eyebrow mb-3">{lang === 'ru' ? 'Следующий проект' : 'Next project'}</p>
-              <Link to={`/case/${nextCase.slug}`} className="inline-flex items-center gap-3 text-2xl font-semibold tracking-tight hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{nextCase.title[lang]} <ArrowUpRight className="h-5 w-5" /></Link>
+              <Link to={`/case/${nextCase.slug}`} viewTransition={animate} className="inline-flex items-center gap-3 text-2xl font-semibold tracking-tight hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{nextCase.title[lang]} <ArrowUpRight className="h-5 w-5" /></Link>
             </nav>}
             <section className="grid gap-7 border-y border-border/70 py-12 sm:py-16 lg:grid-cols-12 lg:items-end lg:gap-6">
               <div className="lg:col-span-7">

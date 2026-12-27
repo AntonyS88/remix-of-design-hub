@@ -15,7 +15,7 @@ export function Hero() {
   return (
     <section className="pb-8 pt-24 sm:pb-10 sm:pt-28">
       <div className="layout-shell grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-x-4 gap-y-4 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-x-7 lg:grid-cols-[11rem_minmax(0,1fr)_minmax(15rem,0.56fr)] lg:gap-x-8 lg:gap-y-3">
-        <div className="motion-opacity row-start-1 aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-visual)] md:row-span-2">
+        <div className="portrait-reveal row-start-1 aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-visual)] md:row-span-2">
           <img
             src={avatarImage}
             alt="Anton Sechin"

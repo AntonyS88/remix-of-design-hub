@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { MotionCover } from '@/components/MotionCover';
 import { motionPreviews } from '@/config/motion-previews';
+import { caseTransitionName, usePortfolioTransition } from '@/hooks/usePortfolioTransition';
 
 interface ProjectCardProps {
   item: CaseStudy;
@@ -27,15 +28,21 @@ const projectTypes: Record<string, { ru: string; en: string }> = {
 
 function ProjectCard({ item, lang, viewCase, featured = false, paired = false }: ProjectCardProps) {
   const editorial = featured && !paired;
+  const animate = usePortfolioTransition();
+  const preload = () => { void import('@/pages/CasePage').catch(() => {}); };
   return (
     <article className={cn(!featured && 'h-full')}>
       <Link
         to={`/case/${item.slug}`}
+        viewTransition={animate}
+        onPointerEnter={preload}
+        onFocus={preload}
         className={cn('group block focus-visible:outline-none', !editorial && 'flex flex-col')}
       >
-        <MotionCover preview={motionPreviews[item.slug]}
+        <MotionCover preview={motionPreviews[item.slug]} transitionName={caseTransitionName(item.slug)}
           className={cn(
             'project-cover overflow-hidden rounded-[var(--radius-visual)] bg-muted ring-offset-background transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-4',
+            (item.slug === 'remy' || item.slug === 'workenglish') && 'portrait-case-cover',
             item.slug === 'forex-trading-simulator' && 'bg-[#0c1220]',
             item.slug === 'mobile-app-concept' && 'bg-[#11111d]',
             featured || paired ? (item.slug === 'remy' ? 'aspect-[16/9]' : item.slug === 'workenglish' ? 'aspect-[16/9]' : (item.coverAspect ?? 'aspect-[16/9]')) : 'aspect-[14/11]'
