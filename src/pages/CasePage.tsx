@@ -274,7 +274,7 @@ export default function CasePage() {
       return <Layout key={`${item.kind}-${index}`}>{item.indices.map(figure)}</Layout>;
     })}</div>
   );
-  const order = ['remy', 'workenglish', 'nvc', 'mobile-app-concept', 'igaming-game-search', 'forex-trading-simulator'];
+  const order = ['remy', 'workenglish', 'mobile-app-concept', 'igaming-game-search', 'nvc', 'forex-trading-simulator'];
   const position = order.indexOf(caseData.slug);
   const nextCase = position >= 0 ? cases.find((item) => item.slug === order[(position + 1) % order.length]) : undefined;
   const platforms: Record<string, string> = { remy: 'Web / Mobile web', workenglish: 'Web / Mobile web', 'mobile-app-concept': 'Mobile / iOS concept', 'forex-trading-simulator': 'Mobile', 'operations-dashboard': 'Web' };

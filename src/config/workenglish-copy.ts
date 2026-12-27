@@ -1,34 +1,34 @@
 export const workEnglishCopy = {
-  ru: {
-    title: 'We:En — английский для жизни и работы',
-    summary: 'Персональная программа с уровнями от нуля до B2, рабочими ситуациями и повторением фраз.',
-    problem: 'We:En вырос из моей личной задачи: знать грамматику недостаточно, когда нужно объяснить решение, пройти собеседование или поговорить с клиентом. Я расширил продукт от рабочего английского до самостоятельного обучения для взрослых, включая тех, кто начинает с нуля.',
-    role: 'Я отвечаю за концепцию, учебные сценарии, приоритеты, UX/UI и дизайн-систему. С помощью AI coding agents реализую и проверяю решения, сохраняя контроль над логикой обучения и качеством обратной связи.',
-    process: [
-      'Выбор языка, уровня, времени и профессионального направления',
-      'Короткая диагностика для продолжающих; старт с нуля без теста',
-      'Персональная программа и ежедневная практика',
-      'Аудирование, выбор ответа, самостоятельная устная и письменная практика',
-      'Объяснение ошибок и повторение сложных фраз',
-      'Проверка готовности к следующему уровню'
+  "ru": {
+    "title": "We:En — английский для работы",
+    "summary": "Персональная практика рабочего английского: собеседования, созвоны, переписка и профессиональные ситуации.",
+    "problem": "Специалисту может хватать знаний грамматики, но не практики, чтобы объяснить решение, уточнить задачу, пройти собеседование или поговорить с клиентом. Я создал We:En, чтобы отрабатывать именно эти рабочие ситуации, а не учить английский в отрыве от профессии.",
+    "role": "Я отвечаю за продуктовую концепцию, учебные сценарии, UX/UI и дизайн-систему. С помощью AI coding agents реализую, тестирую и развиваю работающий продукт.",
+    "process": [
+      "Выбор профессионального направления, уровня и времени на обучение",
+      "Диагностика и подбор персонального плана",
+      "Ежедневная практика реальных рабочих ситуаций",
+      "Аудирование, самостоятельные устные и письменные ответы",
+      "Разбор ошибок, сохранение и повторение рабочих фраз",
+      "Проверка готовности к более сложным задачам"
     ],
-    solution: 'Вместо одинакового набора уроков для всех We:En предлагает разные маршруты по уровню и цели. Рабочие уроки строятся вокруг реальных ситуаций, а ошибки и сохранённые фразы становятся материалом для повторения.',
-    outcome: 'Работает веб-приложение (PWA) с программами от нуля до B2, повседневным и рабочим английским, профессиональными ситуациями и объяснениями ошибок. Результативность обучения и востребованность продукта ещё предстоит проверить на внешних пользователях.'
+    "solution": "Маршрут подбирается по профессии, текущему уровню и цели. Пользователь тренирует рабочие диалоги, переписку и собеседования, а затем возвращается к ошибкам и изученным выражениям.",
+    "outcome": "Запущен работающий веб-продукт (PWA) для профессионального английского: персональные программы, отраслевые уроки, практические диалоги, обратная связь и повторение. Следующий этап — проверить перенос знаний в реальные рабочие ситуации с внешними пользователями."
   },
-  en: {
-    title: 'We:En — English for life and work',
-    summary: 'Personalized learning from beginner to B2, workplace scenarios and phrase review.',
-    problem: 'We:En grew out of my own challenge: grammar knowledge is not enough when you need to explain a decision, attend an interview or speak to a client. I expanded the product from workplace English to independent adult learning, including absolute beginners.',
-    role: 'I own the product concept, learning flows, priorities, UX/UI and design system. I use AI coding agents to implement and verify decisions while retaining control of learning logic and feedback quality.',
-    process: [
-      'Choose a support language, level, available time and profession',
-      'Short placement check for returning learners; skip it when starting from zero',
-      'Personalized learning route and daily practice',
-      'Listening, answer selection, independent spoken and written responses',
-      'Error explanations and review of challenging phrases',
-      'Readiness check before moving to a harder level'
+  "en": {
+    "title": "We:En — English for work",
+    "summary": "Personalized workplace English practice: interviews, calls, messages and profession-specific scenarios.",
+    "problem": "Professionals may know grammar but lack the practice to explain decisions, clarify tasks, attend interviews or talk to clients. I created We:En to rehearse these workplace situations instead of learning English in isolation from a profession.",
+    "role": "I own the product concept, learning flows, UX/UI and design system. I use AI coding agents to implement, test and iterate on a working product.",
+    "process": [
+      "Choose a professional focus, level and available study time",
+      "Assess starting skills and select a personalized route",
+      "Practice realistic workplace situations daily",
+      "Listening, independent spoken and written responses",
+      "Review mistakes, save and revisit workplace phrases",
+      "Check readiness for more challenging tasks"
     ],
-    solution: 'Rather than offering the same lessons to everyone, We:En provides routes based on level and goals. Workplace lessons use realistic situations, while mistakes and saved phrases become review material.',
-    outcome: 'A working web/PWA product offers routes from beginner to B2, everyday and workplace English, profession-specific scenarios and error explanations. Learning effectiveness and market demand still need external validation.'
+    "solution": "Learning routes are tailored to profession, current level and goals. Learners practice workplace conversations, messages and interviews, then revisit mistakes and useful expressions.",
+    "outcome": "A live web/PWA product for professional English offers personalized routes, industry-specific lessons, practical dialogue, feedback and review. Next, validate whether learners transfer these skills to real workplace situations."
   }
 } as const;

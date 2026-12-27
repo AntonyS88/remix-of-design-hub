@@ -31,6 +31,7 @@ describe('portfolio case journeys', () => {
     expect(screen.getByRole('link', { name: /Open Re:My/i })).toHaveAttribute('href', 'https://remy-focus-task-app.onrender.com/');
     expect(screen.getByRole('link', { name: /Open We:En/i })).toHaveAttribute('href', 'https://workenglish.workenglish.workers.dev/');
     expect(screen.getAllByRole('heading', { level: 3 }).at(-1)).toHaveTextContent(cases.find(item => item.slug === 'forex-trading-simulator')!.title.en);
+    expect(screen.getAllByRole('heading', { level: 3 }).at(-2)).toHaveTextContent(cases.find(item => item.slug === 'nvc')!.title.en);
     const card = screen.getByRole('img', { name: /We:En/i });
     expect(card.getAttribute('src')).toContain('cover');
   });

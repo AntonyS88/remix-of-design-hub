@@ -8,7 +8,7 @@ import { nvcCase } from './nvc-case';
 import caseDashboard from '@/assets/case-operations-dashboard.jpg';
 import { workEnglishCopy } from '@/config/workenglish-copy';
 import workEnglishCover from '@/assets/workenglish-v2/cover-latest.webp';
-import weDec12 from '@/assets/workenglish-v2/landing-phone-current.webp';
+import weDec12 from '@/assets/workenglish-v2/professions-phone-current.webp';
 import weDec13 from '@/assets/workenglish-v2/onboarding-phone-current.webp';
 import weDec14 from '@/assets/workenglish-v2/industry-phone-current.webp';
 import weDec15 from '@/assets/workenglish-v2/lesson-phone-current.webp';
@@ -105,7 +105,7 @@ export const cases: CaseStudy[] = [
     summary: { ru: workEnglishCopy.ru.summary, en: workEnglishCopy.en.summary },
     content: {
       ru: {
-        hero: { title: workEnglishCopy.ru.title, role: 'Product Designer', period: '2026 · в разработке', outcome: 'Собственный образовательный продукт для взрослых: от первых слов до общения в повседневных и рабочих ситуациях.' },
+        hero: { title: workEnglishCopy.ru.title, role: 'Product Designer', period: '2026 · в разработке', outcome: "Собственный продукт для практики рабочего английского и профессионального общения." },
         problem: workEnglishCopy.ru.problem,
         role: workEnglishCopy.ru.role,
         process: [...workEnglishCopy.ru.process],
@@ -115,11 +115,11 @@ export const cases: CaseStudy[] = [
         outcomeDetails: [{ title: 'Работает сейчас', description: 'Ежедневная практика, курсы, сценарные диалоги, повторение фраз и прогресс.' }, { title: 'Дальнейшее развитие', description: 'Проверка переноса знаний, расширение профессий и улучшение обратной связи при разговорной практике.' }],
         tools: ['Product Design', 'UX', 'Design System', 'AI coding agents'],
         gallery: [weDec0, weDec1, weDec2, weDec3, weDec4, weDec5, weDec6, weDec7, weDec8, weDec9, weDec10, weDec11, weDec12, weDec13, weDec14, weDec15],
-        galleryCaptions: ["Сегодня — светлая тема, веб.","Сегодня — тёмная тема, веб.","Сегодня — светлая тема, мобильная версия.","Практика: курсы, уровни и профессии.","Практика — мобильная версия.","Фразы: личный словарь и повторение.","Фразы — мобильная версия.","Материалы: статьи и истории.","Материалы — мобильная версия.","Прогресс: курс, цели и результаты.","Прогресс — мобильная версия.","Сегодня — тёмная тема, мобильная версия.","Лендинг: программы обучения.","Выбор уровня при первом входе.","Рабочий курс A2–B2.","Урок A2: первый день на работе."],
+        galleryCaptions: ["Сегодня — светлая тема, веб.","Сегодня — тёмная тема, веб.","Сегодня — светлая тема, мобильная версия.","Практика: курсы, уровни и профессии.","Практика — мобильная версия.","Фразы: личный словарь и повторение.","Фразы — мобильная версия.","Материалы: статьи и истории.","Материалы — мобильная версия.","Прогресс: курс, цели и результаты.","Прогресс — мобильная версия.","Сегодня — тёмная тема, мобильная версия.","Профессии: рабочий английский по отраслям.","Выбор уровня при первом входе.","Рабочий курс A2–B2.","Урок A2: первый день на работе."],
         galleryLayout: 'screens',
       },
       en: {
-        hero: { title: workEnglishCopy.en.title, role: 'Product Designer', period: '2026 · in progress', outcome: 'An independent adult learning product: from first words to everyday and professional communication.' },
+        hero: { title: workEnglishCopy.en.title, role: 'Product Designer', period: '2026 · in progress', outcome: "An independent product for workplace English and professional communication." },
         problem: workEnglishCopy.en.problem,
         role: workEnglishCopy.en.role,
         process: [...workEnglishCopy.en.process],
@@ -129,7 +129,7 @@ export const cases: CaseStudy[] = [
         outcomeDetails: [{ title: 'Live product', description: 'Daily practice, courses, scripted conversations, vocabulary review and progress.' }, { title: 'Next iterations', description: 'Validate learning transfer, deepen profession coverage and improve speaking feedback.' }],
         tools: ['Product Design', 'UX', 'Design System', 'AI coding agents'],
         gallery: [weDec0, weDec1, weDec2, weDec3, weDec4, weDec5, weDec6, weDec7, weDec8, weDec9, weDec10, weDec11, weDec12, weDec13, weDec14, weDec15],
-        galleryCaptions: ["Today — light theme, desktop.","Today — dark theme, desktop.","Today — light theme, mobile.","Practice: courses, levels and professions.","Practice — mobile.","Phrases: personal dictionary and review.","Phrases — mobile.","Materials: articles and stories.","Materials — mobile.","Progress: course, goals and results.","Progress — mobile.","Today — dark theme, mobile.","Landing page: learning programs.","Level selection on first entry.","Workplace course A2–B2.","A2 lesson: first day at work."],
+        galleryCaptions: ["Today — light theme, desktop.","Today — dark theme, desktop.","Today — light theme, mobile.","Practice: courses, levels and professions.","Practice — mobile.","Phrases: personal dictionary and review.","Phrases — mobile.","Materials: articles and stories.","Materials — mobile.","Progress: course, goals and results.","Progress — mobile.","Today — dark theme, mobile.","Professions: workplace English by industry.","Level selection on first entry.","Workplace course A2–B2.","A2 lesson: first day at work."],
         galleryLayout: 'screens',
       },
     },
