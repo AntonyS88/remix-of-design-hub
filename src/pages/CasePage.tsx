@@ -20,7 +20,7 @@ import remyMobileCover from '@/assets/remy-v2/cover-mobile.svg';
 const coverSizes: Record<string, readonly [number, number]> = {
   'igaming-game-search': [1680, 947],
   remy: [1672, 941],
-  nvc: [1664, 802],
+  nvc: [1664, 936],
   workenglish: [1672, 941],
   'operations-dashboard': [1024, 768],
   'mobile-app-concept': [2000, 1571],

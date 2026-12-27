@@ -37,7 +37,7 @@ function ProjectCard({ item, lang, viewCase, featured = false }: ProjectCardProp
             'project-cover overflow-hidden rounded-[var(--radius-visual)] bg-muted ring-offset-background transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-4',
             item.slug === 'forex-trading-simulator' && 'bg-[#0c1220]',
             item.slug === 'mobile-app-concept' && 'bg-[#11111d]',
-            editorial ? (item.slug === 'remy' ? 'aspect-[16/9]' : item.slug === 'workenglish' ? 'aspect-[16/9]' : item.slug === 'nvc' ? 'aspect-[1664/802]' : (item.coverAspect ?? 'aspect-[16/9]')) : 'aspect-[14/11]'
+            editorial ? (item.slug === 'remy' ? 'aspect-[16/9]' : item.slug === 'workenglish' ? 'aspect-[16/9]' : (item.coverAspect ?? 'aspect-[16/9]')) : 'aspect-[14/11]'
           )}
         >
           <img

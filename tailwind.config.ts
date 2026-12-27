@@ -77,6 +77,7 @@ export default {
           4: "hsl(var(--gradient-4))",
         },
       },
+      textColor: { primary: "hsl(var(--primary-ink))" },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",

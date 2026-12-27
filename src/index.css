@@ -22,6 +22,7 @@
 
     /* Primary - deep sea teal */
     --primary: 175 79% 24%;
+    --primary-ink: 175 79% 24%;
     --primary-foreground: 0 0% 100%;
 
     /* Secondary - Soft gray (filled, no outline) */
@@ -90,8 +91,9 @@
     --popover-foreground: 220 15% 92%;
 
     /* Primary - luminous sea teal */
-    --primary: 174 52% 55%;
-    --primary-foreground: 186 52% 11%;
+    --primary: 175 75% 28%;
+    --primary-ink: 174 52% 55%;
+    --primary-foreground: 0 0% 100%;
 
     /* Secondary - Filled surface (no outline) */
     --secondary: 228 15% 16%;
@@ -128,8 +130,8 @@
     /* Sidebar */
     --sidebar-background: 228 20% 8%;
     --sidebar-foreground: 220 15% 92%;
-    --sidebar-primary: 174 52% 55%;
-    --sidebar-primary-foreground: 186 52% 11%;
+    --sidebar-primary: 175 75% 28%;
+    --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 228 12% 15%;
     --sidebar-accent-foreground: 220 15% 92%;
     --sidebar-border: 228 12% 16%;
