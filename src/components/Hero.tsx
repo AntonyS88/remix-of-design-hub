@@ -10,8 +10,8 @@ export function Hero() {
     ? 'Проектирую и запускаю цифровые продукты'
     : 'I design and launch digital products';
   const description = lang === 'ru'
-    ? 'Помогаю стартапам создавать понятный UX, выстраивать дизайн-системы и доводить идеи до работающих решений.'
-    : 'I help startups create clear UX, build design systems, and turn ideas into working products.';
+    ? 'Соединяю продуктовый дизайн и AI-разработку, чтобы превращать идеи в реальные продукты.'
+    : 'I combine product design and AI-assisted development to turn ideas into real products.';
   return (
     <section className="pb-8 pt-24 sm:pb-10 sm:pt-28">
       <div className="layout-shell grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-x-4 gap-y-4 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-x-7 lg:grid-cols-[11rem_minmax(0,1fr)_minmax(15rem,0.56fr)] lg:gap-x-8 lg:gap-y-3">
