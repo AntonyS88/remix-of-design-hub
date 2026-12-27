@@ -88,7 +88,8 @@ export function Portfolio() {
   const selectedCases = ['remy', 'workenglish', 'nvc', 'mobile-app-concept', 'forex-trading-simulator']
     .map((slug) => cases.find((item) => item.slug === slug))
     .filter((item): item is CaseStudy => Boolean(item));
-  const [featured, secondFeatured, thirdFeatured, ...secondary] = selectedCases;
+  const [featured, secondFeatured, thirdFeatured, ...secondary] = selectedCases.filter(item => item.slug !== 'forex-trading-simulator');
+  const forex = selectedCases.find(item => item.slug === 'forex-trading-simulator');
   const igamingCases = cases.filter(item => item.tags.includes('iGaming'));
 
   if (!featured) return null;
@@ -112,10 +113,10 @@ export function Portfolio() {
 
         {thirdFeatured && <BlurFade className="mt-16 sm:mt-24"><ProjectCard item={thirdFeatured} lang={lang} viewCase={t.cases.viewCase} featured /></BlurFade>}
 
-        <div className="mt-16 grid gap-12 sm:mt-24 sm:grid-cols-2 sm:gap-6 lg:gap-10">
+        <div className="mt-16 grid gap-12 sm:mt-24 sm:gap-6 lg:gap-10">
           {secondary.map((item, index) => (
             <BlurFade key={item.slug} className="h-full" delay={index * 60}>
-              <ProjectCard item={item} lang={lang} viewCase={t.cases.viewCase} />
+              <ProjectCard item={item} lang={lang} viewCase={t.cases.viewCase} featured />
             </BlurFade>
           ))}
         </div>
@@ -126,6 +127,7 @@ export function Portfolio() {
           </div>
           {igamingCases.map(item => <BlurFade key={item.slug} className="mb-12 last:mb-0"><ProjectCard item={item} lang={lang} viewCase={t.cases.viewCase} featured /></BlurFade>)}
         </section>}
+        {forex && <div className="mt-16 border-t border-border/70 pt-10 sm:mt-24 sm:pt-14"><BlurFade><ProjectCard item={forex} lang={lang} viewCase={t.cases.viewCase} featured /></BlurFade></div>}
       </div>
     </section>
   );

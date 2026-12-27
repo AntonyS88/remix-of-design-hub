@@ -5,12 +5,12 @@ import { Link } from 'react-router-dom';
 export function HowIWork() {
   const { t, lang } = useLanguage();
   const examples = lang === 'ru' ? [
-    'WorkEnglish: сформулировал разрыв между знанием языка и его использованием.',
+    'We:En: сформулировал разрыв между знанием языка и его использованием.',
     'Remy: построил цикл от фиксации задачи до фокуса и завершения.',
     'Forex: связал wireframes, компоненты и сценарий сделки.',
     'Remy: проверяю ключевые состояния в работающем прототипе.',
   ] : [
-    'WorkEnglish: framed the gap between knowing and using English.',
+    'We:En: framed the gap between knowing and using English.',
     'Remy: mapped the loop from capturing a task to focused action.',
     'Forex: connected wireframes, components and the trading flow.',
     'Remy: check key states in the working prototype.',

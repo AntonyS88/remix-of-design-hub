@@ -1,34 +1,34 @@
 export const workEnglishCopy = {
-  "ru": {
-    "title": "WorkEnglish — английский, который нужен в работе",
-    "summary": "Персональный курс с диагностикой уровня, практикой рабочих ситуаций и повторением слов и фраз.",
-    "problem": "Я начал WorkEnglish с собственной проблемы: можно понимать английский и знать грамматику, но теряться, когда нужно объяснить решение, ответить на вопрос на собеседовании или обсудить задачу с коллегой. Гипотеза продукта — сделать короткую практику релевантной реальным рабочим ситуациям и использовать ошибки как сигналы для следующих занятий.",
-    "role": "Я отвечаю за продуктовую стратегию, учебную модель, приоритеты MVP, информационную архитектуру, UX/UI и дизайн-систему. С помощью AI coding agents реализую и проверяю решения, сохраняя контроль над логикой обучения и качеством обратной связи.",
-    "process": [
-      "Определение аудитории: специалисты, которым нужен английский для работы",
-      "Diagnose → Learn → Practice → Analyze → Remember → Repeat",
-      "Проектирование короткой ежедневной практики и последовательных заданий",
-      "Сохранение состояния активного занятия",
-      "Обратная связь с учётом надёжности оценки",
-      "Развитие контента, адаптивного интерфейса и дизайн-системы"
+  ru: {
+    title: 'We:En — английский для жизни и работы',
+    summary: 'Персональная программа с уровнями от нуля до B2, рабочими ситуациями и повторением фраз.',
+    problem: 'We:En вырос из моей личной задачи: знать грамматику недостаточно, когда нужно объяснить решение, пройти собеседование или поговорить с клиентом. Я расширил продукт от рабочего английского до самостоятельного обучения для взрослых, включая тех, кто начинает с нуля.',
+    role: 'Я отвечаю за концепцию, учебные сценарии, приоритеты, UX/UI и дизайн-систему. С помощью AI coding agents реализую и проверяю решения, сохраняя контроль над логикой обучения и качеством обратной связи.',
+    process: [
+      'Выбор языка, уровня, времени и профессионального направления',
+      'Короткая диагностика для продолжающих; старт с нуля без теста',
+      'Персональная программа и ежедневная практика',
+      'Аудирование, выбор ответа, самостоятельная устная и письменная практика',
+      'Объяснение ошибок и повторение сложных фраз',
+      'Проверка готовности к следующему уровню'
     ],
-    "solution": "Today помогает выбрать практику на сегодня. Sprint показывает одно задание за раз, объясняет результат и связывает ответ с рабочим контекстом. Explore предлагает чтение и аудирование, а библиотека фраз и повторение помогают возвращаться к изученному материалу. Персонализация строится на доступных сигналах, а не на обещании точно определить уровень языка.",
-    "outcome": "Создан работающий web/PWA-продукт для ежедневной практики. В доступных материалах представлены задания, обратная связь, аудирование и Explore. Учебные данные в проверенной версии хранятся локально. Эффективность обучения и востребованность продукта предстоит подтвердить с внешними пользователями."
+    solution: 'Вместо одинакового набора уроков для всех We:En предлагает разные маршруты по уровню и цели. Рабочие уроки строятся вокруг реальных ситуаций, а ошибки и сохранённые фразы становятся материалом для повторения.',
+    outcome: 'Работает веб-приложение (PWA) с программами от нуля до B2, повседневным и рабочим английским, профессиональными ситуациями и объяснениями ошибок. Результативность обучения и востребованность продукта ещё предстоит проверить на внешних пользователях.'
   },
-  "en": {
-    "title": "WorkEnglish — English you need at work",
-    "summary": "A personalized course with level assessment, workplace practice, and word and phrase review.",
-    "problem": "WorkEnglish started with my own challenge: understanding English and knowing grammar does not always mean being able to explain a decision, answer an interview question or discuss a task with a colleague. The product hypothesis is to make short practice relevant to real work situations and use mistakes as signals for future sessions.",
-    "role": "I own product strategy, the learning model, MVP priorities, information architecture, UX/UI and design system. I use AI coding agents to implement and verify decisions while retaining control of learning logic and feedback quality.",
-    "process": [
-      "Defined the audience: professionals who need English at work",
-      "Diagnose → Learn → Practice → Analyze → Remember → Repeat",
-      "Designed short daily practice and sequential exercises",
-      "Preserved active session state",
-      "Designed feedback around evaluation confidence",
-      "Expanded content, responsive UI and design-system patterns"
+  en: {
+    title: 'We:En — English for life and work',
+    summary: 'Personalized learning from beginner to B2, workplace scenarios and phrase review.',
+    problem: 'We:En grew out of my own challenge: grammar knowledge is not enough when you need to explain a decision, attend an interview or speak to a client. I expanded the product from workplace English to independent adult learning, including absolute beginners.',
+    role: 'I own the product concept, learning flows, priorities, UX/UI and design system. I use AI coding agents to implement and verify decisions while retaining control of learning logic and feedback quality.',
+    process: [
+      'Choose a support language, level, available time and profession',
+      'Short placement check for returning learners; skip it when starting from zero',
+      'Personalized learning route and daily practice',
+      'Listening, answer selection, independent spoken and written responses',
+      'Error explanations and review of challenging phrases',
+      'Readiness check before moving to a harder level'
     ],
-    "solution": "Today helps learners choose what to practice. Sprint presents one task at a time, explains results and connects answers with work contexts. Explore offers reading and listening, while the phrase library and review help revisit material. Personalization uses available evidence rather than claiming to establish precise proficiency.",
-    "outcome": "A working web/PWA learning product has been built. Available materials demonstrate exercises, feedback, listening and Explore. Learning data is device-local in the reviewed version. Learning effectiveness and market demand still need external validation."
+    solution: 'Rather than offering the same lessons to everyone, We:En provides routes based on level and goals. Workplace lessons use realistic situations, while mistakes and saved phrases become review material.',
+    outcome: 'A working web/PWA product offers routes from beginner to B2, everyday and workplace English, profession-specific scenarios and error explanations. Learning effectiveness and market demand still need external validation.'
   }
 } as const;

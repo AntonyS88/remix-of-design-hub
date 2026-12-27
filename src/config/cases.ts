@@ -8,6 +8,10 @@ import { nvcCase } from './nvc-case';
 import caseDashboard from '@/assets/case-operations-dashboard.jpg';
 import { workEnglishCopy } from '@/config/workenglish-copy';
 import workEnglishCover from '@/assets/workenglish-v2/cover-latest.webp';
+import weDec12 from '@/assets/workenglish-v2/landing-phone-current.webp';
+import weDec13 from '@/assets/workenglish-v2/onboarding-phone-current.webp';
+import weDec14 from '@/assets/workenglish-v2/industry-phone-current.webp';
+import weDec15 from '@/assets/workenglish-v2/lesson-phone-current.webp';
 import weDec0 from '@/assets/workenglish-v2/today-light-1440.webp';
 import weDec1 from '@/assets/workenglish-v2/today-web-latest.webp';
 import weDec2 from '@/assets/workenglish-v2/today-light-390.webp';
@@ -96,42 +100,36 @@ export const cases: CaseStudy[] = [
     coverAspect: 'aspect-[16/9]',
     tags: ['Product Design', 'EdTech', 'Web / PWA'],
     projectUrl: 'https://workenglish.workenglish.workers.dev/',
-    projectCta: { ru: 'Открыть WorkEnglish', en: 'Open WorkEnglish' },
-    title: { ru: 'WorkEnglish — английский для работы', en: 'WorkEnglish — English for work' },
+    projectCta: { ru: 'Открыть We:En', en: 'Open We:En' },
+    title: { ru: workEnglishCopy.ru.title, en: workEnglishCopy.en.title },
     summary: { ru: workEnglishCopy.ru.summary, en: workEnglishCopy.en.summary },
     content: {
       ru: {
-        hero: { title: workEnglishCopy.ru.title, role: 'Product Designer', period: '2026 · в разработке', outcome: 'Собственный образовательный продукт для короткой практики рабочего английского, развития активного словаря и разбора ошибок.' },
+        hero: { title: workEnglishCopy.ru.title, role: 'Product Designer', period: '2026 · в разработке', outcome: 'Собственный образовательный продукт для взрослых: от первых слов до общения в повседневных и рабочих ситуациях.' },
         problem: workEnglishCopy.ru.problem,
         role: workEnglishCopy.ru.role,
         process: [...workEnglishCopy.ru.process],
         solution: workEnglishCopy.ru.solution,
         uiDetails: 'Дизайн-система на основе shadcn/ui: семантические токены, нейтральные поверхности, индиго-акцент и состояния учебной обратной связи. Адаптивный интерфейс удерживает внимание на текущем задании.',
         outcome: workEnglishCopy.ru.outcome,
-        outcomeDetails: [
-          { title: 'Работает сейчас', description: 'Сегодня, Практика, Фразы, Материалы, Прогресс и ежедневный Sprint. Учебный прогресс хранится локально в браузере.' },
-          { title: 'Следующие итерации', description: 'Дальнейшее развитие повторения и персонализации; синхронизация между устройствами, AI-обратная связь и разговорная практика остаются планами.' },
-        ],
+        outcomeDetails: [{ title: 'Работает сейчас', description: 'Ежедневная практика, курсы, сценарные диалоги, повторение фраз и прогресс.' }, { title: 'Дальнейшее развитие', description: 'Проверка переноса знаний, расширение профессий и улучшение обратной связи при разговорной практике.' }],
         tools: ['Product Design', 'UX', 'Design System', 'AI coding agents'],
-        gallery: [weDec0, weDec1, weDec2, weDec3, weDec4, weDec5, weDec6, weDec7, weDec8, weDec9, weDec10, weDec11],
-        galleryCaptions: ["Сегодня — светлая тема, веб-версия.","Сегодня в тёмной теме — веб-версия.","Сегодня на телефоне — светлая тема.","Практика: тренировки и английский для жизни.","Практика на телефоне: выбор режима обучения.","Фразы: повторение и сохранённые выражения.","Фразы на телефоне.","Материалы: тематическое чтение и аудирование.","Материалы на телефоне.","Прогресс: недельная цель, история занятий и сигналы для повторения.","Прогресс на телефоне.","Сегодня на телефоне — тёмная тема."],
+        gallery: [weDec0, weDec1, weDec2, weDec3, weDec4, weDec5, weDec6, weDec7, weDec8, weDec9, weDec10, weDec11, weDec12, weDec13, weDec14, weDec15],
+        galleryCaptions: ["Сегодня — светлая тема, веб.","Сегодня — тёмная тема, веб.","Сегодня — светлая тема, мобильная версия.","Практика: курсы, уровни и профессии.","Практика — мобильная версия.","Фразы: личный словарь и повторение.","Фразы — мобильная версия.","Материалы: статьи и истории.","Материалы — мобильная версия.","Прогресс: курс, цели и результаты.","Прогресс — мобильная версия.","Сегодня — тёмная тема, мобильная версия.","Лендинг: программы обучения.","Выбор уровня при первом входе.","Рабочий курс A2–B2.","Урок A2: первый день на работе."],
         galleryLayout: 'screens',
       },
       en: {
-        hero: { title: workEnglishCopy.en.title, role: 'Product Designer', period: '2026 · in progress', outcome: 'An independent learning product for short workplace English practice, active vocabulary and learning from mistakes.' },
+        hero: { title: workEnglishCopy.en.title, role: 'Product Designer', period: '2026 · in progress', outcome: 'An independent adult learning product: from first words to everyday and professional communication.' },
         problem: workEnglishCopy.en.problem,
         role: workEnglishCopy.en.role,
         process: [...workEnglishCopy.en.process],
         solution: workEnglishCopy.en.solution,
         uiDetails: 'A shadcn/ui-based design system combines semantic tokens, neutral surfaces, an indigo accent and learning feedback states. Responsive layouts keep attention on the current exercise.',
         outcome: workEnglishCopy.en.outcome,
-        outcomeDetails: [
-          { title: 'Currently working', description: 'Today, Practice, Phrases, Materials, Progress and daily Sprint are live. Learning progress is stored locally in the browser.' },
-          { title: 'Next product iterations', description: 'Further improvements to review and personalisation; cross-device sync, AI feedback and speaking practice remain planned.' },
-        ],
+        outcomeDetails: [{ title: 'Live product', description: 'Daily practice, courses, scripted conversations, vocabulary review and progress.' }, { title: 'Next iterations', description: 'Validate learning transfer, deepen profession coverage and improve speaking feedback.' }],
         tools: ['Product Design', 'UX', 'Design System', 'AI coding agents'],
-        gallery: [weDec0, weDec1, weDec2, weDec3, weDec4, weDec5, weDec6, weDec7, weDec8, weDec9, weDec10, weDec11],
-        galleryCaptions: ["Today — light theme, desktop web.","Today in dark mode — desktop web.","Today on mobile — light mode.","Practice: training modes and everyday English.","Practice on mobile: choose a learning mode.","Phrases: review and saved expressions.","Phrases on mobile.","Materials: thematic reading and listening.","Materials on mobile.","Progress: weekly goal, learning history and review signals.","Progress on mobile.","Today on mobile — dark mode."],
+        gallery: [weDec0, weDec1, weDec2, weDec3, weDec4, weDec5, weDec6, weDec7, weDec8, weDec9, weDec10, weDec11, weDec12, weDec13, weDec14, weDec15],
+        galleryCaptions: ["Today — light theme, desktop.","Today — dark theme, desktop.","Today — light theme, mobile.","Practice: courses, levels and professions.","Practice — mobile.","Phrases: personal dictionary and review.","Phrases — mobile.","Materials: articles and stories.","Materials — mobile.","Progress: course, goals and results.","Progress — mobile.","Today — dark theme, mobile.","Landing page: learning programs.","Level selection on first entry.","Workplace course A2–B2.","A2 lesson: first day at work."],
         galleryLayout: 'screens',
       },
     },

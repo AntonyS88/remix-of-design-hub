@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 export function Capabilities() {
   const { t, lang } = useLanguage();
   const examples = [
-    { slug: 'workenglish', label: 'WorkEnglish' },
+    { slug: 'workenglish', label: 'We:En' },
     { slug: 'forex-trading-simulator', label: 'Forex' },
     { slug: 'forex-trading-simulator', label: 'Forex' },
     { slug: 'remy', label: 'Remy' },

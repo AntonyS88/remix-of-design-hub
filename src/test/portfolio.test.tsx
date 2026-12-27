@@ -29,8 +29,9 @@ describe('portfolio case journeys', () => {
       expect(screen.getByRole('heading', { name: item.title.en })).toBeInTheDocument();
     }
     expect(screen.getByRole('link', { name: /Open Re:My/i })).toHaveAttribute('href', 'https://remy-focus-task-app.onrender.com/');
-    expect(screen.getByRole('link', { name: /Open WorkEnglish/i })).toHaveAttribute('href', 'https://workenglish.workenglish.workers.dev/');
-    const card = screen.getByRole('img', { name: /WorkEnglish/i });
+    expect(screen.getByRole('link', { name: /Open We:En/i })).toHaveAttribute('href', 'https://workenglish.workenglish.workers.dev/');
+    expect(screen.getAllByRole('heading', { level: 3 }).at(-1)).toHaveTextContent(cases.find(item => item.slug === 'forex-trading-simulator')!.title.en);
+    const card = screen.getByRole('img', { name: /We:En/i });
     expect(card.getAttribute('src')).toContain('cover');
   });
   for (const slug of ['remy', 'workenglish', 'nvc', 'mobile-app-concept', 'forex-trading-simulator', 'igaming-game-search']) {
@@ -71,7 +72,7 @@ describe('portfolio case journeys', () => {
     for (const lang of ['en','ru'] as const) {
       const { unmount } = renderCase('workenglish',lang);
       const content = cases.find(item=>item.slug==='workenglish')!.content[lang];
-      expect(content.gallery).toHaveLength(12);
+      expect(content.gallery).toHaveLength(16);
       for (const caption of content.galleryCaptions!.slice(6)) {
         expect(screen.getByRole('button',{name:caption})).toBeInTheDocument();
       }
