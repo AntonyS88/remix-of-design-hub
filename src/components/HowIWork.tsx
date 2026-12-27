@@ -1,21 +1,9 @@
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
-import { Link } from 'react-router-dom';
 
 export function HowIWork() {
   const { t, lang } = useLanguage();
-  const examples = lang === 'ru' ? [
-    'We:En: сформулировал разрыв между знанием языка и его использованием.',
-    'Remy: построил цикл от фиксации задачи до фокуса и завершения.',
-    'Forex: связал wireframes, компоненты и сценарий сделки.',
-    'Remy: проверяю ключевые состояния в работающем прототипе.',
-  ] : [
-    'We:En: framed the gap between knowing and using English.',
-    'Remy: mapped the loop from capturing a task to focused action.',
-    'Forex: connected wireframes, components and the trading flow.',
-    'Remy: check key states in the working prototype.',
-  ];
-  const slugs = ['workenglish', 'remy', 'forex-trading-simulator', 'remy'];
+  const descriptions = lang === 'ru' ? ["Изучаю задачу, аудиторию и цели бизнеса.","Выбираю ключевой сценарий и проверяю гипотезы.","Проектирую интерфейс, компоненты и прототип.","Собираю, тестирую и улучшаю продукт."] : ["Understand the problem, audience and business goals.","Choose the core user flow and test hypotheses.","Design the interface, components and prototype.","Build, test and refine the product."];
 
   return (
     <section className="section-space border-t border-border/70">
@@ -36,7 +24,7 @@ export function HowIWork() {
               <span className="min-w-0 text-base font-semibold leading-snug tracking-[-0.02em] text-foreground md:pr-6 lg:text-lg">
                 {step}
               </span>
-              <Link to={`/case/${slugs[index]}`} className="text-sm leading-relaxed text-muted-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{examples[index]} ↗</Link>
+              <p className="text-sm leading-relaxed text-muted-foreground">{descriptions[index]}</p>
               {index < t.howIWork.steps.length - 1 && (
                 <ArrowRight
                   className="absolute right-1 top-6 h-4 w-4 shrink-0 rotate-90 text-muted-foreground md:right-5 md:rotate-0 lg:right-6"
