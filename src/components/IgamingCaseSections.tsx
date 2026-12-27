@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import type { CaseContent } from '@/config/cases';
 import { igamingSizes } from '@/config/igaming-case';
+import motionVideo from '@/assets/igaming/game-search-ui-motion.mp4';
+import motionPoster from '@/assets/igaming/cover.webp';
 
 type Lang = 'ru' | 'en';
 const body = 'max-w-4xl text-base leading-relaxed text-muted-foreground sm:text-lg';
@@ -48,6 +50,23 @@ export function IgamingCaseSections({lang,content,onOpen}:{lang:Lang;content:Cas
       <div className="mx-auto max-w-[920px]">{shot(18)}</div>{shot(19)}
     </Chapter>
     <Chapter number="04" label={tr('Финальный дизайн','Final design')} title={tr('Поиск без потери контекста','Search without losing context')}>
+      <figure className="mb-12 sm:mb-16">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+          <div>
+            <p className="eyebrow mb-2">{tr('Демонстрация','Motion preview')}</p>
+            <h3 className="text-2xl font-semibold tracking-tight">{tr('Интерфейс в движении','The interface in motion')}</h3>
+          </div>
+          <span className="text-xs text-muted-foreground">0:24 · 1080p</span>
+        </div>
+        <video data-igaming-motion controls playsInline preload="none" poster={motionPoster} aria-label={tr('Анимация интерфейса поиска игр','Game search interface motion preview')} className="block aspect-video w-full rounded-[var(--radius-visual)] border border-[#34304b] bg-[#141625]">
+          <source src={motionVideo} type="video/mp4"/>
+          {tr('Ваш браузер не поддерживает видео.','Your browser does not support video playback.')}
+        </video>
+        <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 text-sm leading-relaxed text-muted-foreground">
+          <span>{tr('Поиск, подсказки, фильтрация, сортировка и восстановление после ошибки. Анимация подготовлена из финальных экранов.','Search, suggestions, filtering, sorting and error recovery. Motion study based on the final design screens.')}</span>
+          <a href={motionVideo} target="_blank" rel="noopener noreferrer" className="shrink-0 underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{tr('Открыть видео','Open video')}</a>
+        </figcaption>
+      </figure>
       {groups.map((g,i)=><section key={g.indices[0]} className={i?'mt-12 sm:mt-16':''}><p className="eyebrow mb-2">{String.fromCharCode(65+i)} / {tr('Сценарий','Scenario')}</p><h3 className="mb-3 text-2xl font-semibold tracking-tight">{g.title}</h3><p className={body}>{g.copy}</p><div className={stage}>{g.indices.map(j=>shot(j,true))}</div></section>)}
     </Chapter>
     <Chapter number="05" label={tr('Система','Design system')} title={tr('Компоненты вместо разрозненных экранов','Components rather than disconnected screens')}>
