@@ -13,6 +13,7 @@ interface ProjectCardProps {
   lang: Language;
   viewCase: string;
   featured?: boolean;
+  paired?: boolean;
 }
 
 const projectTypes: Record<string, { ru: string; en: string }> = {
@@ -24,8 +25,8 @@ const projectTypes: Record<string, { ru: string; en: string }> = {
   'forex-trading-simulator': { ru: 'Редизайн продукта', en: 'Product Redesign' },
 };
 
-function ProjectCard({ item, lang, viewCase, featured = false }: ProjectCardProps) {
-  const editorial = featured;
+function ProjectCard({ item, lang, viewCase, featured = false, paired = false }: ProjectCardProps) {
+  const editorial = featured && !paired;
   return (
     <article className={cn(!featured && 'h-full')}>
       <Link
@@ -37,7 +38,7 @@ function ProjectCard({ item, lang, viewCase, featured = false }: ProjectCardProp
             'project-cover overflow-hidden rounded-[var(--radius-visual)] bg-muted ring-offset-background transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-4',
             item.slug === 'forex-trading-simulator' && 'bg-[#0c1220]',
             item.slug === 'mobile-app-concept' && 'bg-[#11111d]',
-            editorial ? (item.slug === 'remy' ? 'aspect-[16/9]' : item.slug === 'workenglish' ? 'aspect-[16/9]' : (item.coverAspect ?? 'aspect-[16/9]')) : 'aspect-[14/11]'
+            featured || paired ? (item.slug === 'remy' ? 'aspect-[16/9]' : item.slug === 'workenglish' ? 'aspect-[16/9]' : (item.coverAspect ?? 'aspect-[16/9]')) : 'aspect-[14/11]'
           )}
         >
           <img
@@ -93,10 +94,10 @@ export function Portfolio() {
   if (!featured) return null;
 
   return (
-    <section id="selected-work" className="section-space scroll-mt-16">
+    <section id="selected-work" className="scroll-mt-20 pb-[var(--section-space)] pt-3 sm:pt-5">
       <div className="layout-shell">
-        <div className="mb-12 flex items-end justify-between border-b border-border/70 pb-6 sm:mb-16">
-          <h2 className="section-heading text-foreground">
+        <div className="mb-7 flex items-end justify-between gap-4 sm:mb-9">
+          <h2 className="text-[clamp(2rem,3.8vw,3rem)] font-bold leading-none tracking-[-0.04em] text-foreground">
             {t.cases.title}
           </h2>
           <span className="hidden text-xs font-semibold tracking-[0.16em] text-muted-foreground sm:block" aria-hidden="true">
@@ -104,9 +105,10 @@ export function Portfolio() {
           </span>
         </div>
 
-        <BlurFade><ProjectCard item={featured} lang={lang} viewCase={t.cases.viewCase} featured /></BlurFade>
-
-        {secondFeatured && <BlurFade className="mt-16 sm:mt-24"><ProjectCard item={secondFeatured} lang={lang} viewCase={t.cases.viewCase} featured /></BlurFade>}
+        <div className="grid items-start gap-12 md:grid-cols-2 md:gap-6 lg:gap-8">
+          <BlurFade><ProjectCard item={featured} lang={lang} viewCase={t.cases.viewCase} featured paired /></BlurFade>
+          {secondFeatured && <BlurFade><ProjectCard item={secondFeatured} lang={lang} viewCase={t.cases.viewCase} featured paired /></BlurFade>}
+        </div>
 
         {thirdFeatured && <BlurFade className="mt-16 sm:mt-24"><ProjectCard item={thirdFeatured} lang={lang} viewCase={t.cases.viewCase} featured /></BlurFade>}
 
