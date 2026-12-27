@@ -5,6 +5,8 @@ import { cases, type CaseStudy } from '@/config/cases';
 import type { Language } from '@/config/i18n';
 import { cn } from '@/lib/utils';
 import { BlurFade } from '@/components/magicui/blur-fade';
+import { MotionCover } from '@/components/MotionCover';
+import { motionPreviews } from '@/config/motion-previews';
 
 interface ProjectCardProps {
   item: CaseStudy;
@@ -30,7 +32,7 @@ function ProjectCard({ item, lang, viewCase, featured = false }: ProjectCardProp
         to={`/case/${item.slug}`}
         className={cn('group block focus-visible:outline-none', !editorial && 'flex flex-col')}
       >
-        <div
+        <MotionCover preview={motionPreviews[item.slug]}
           className={cn(
             'project-cover overflow-hidden rounded-[var(--radius-visual)] bg-muted ring-offset-background transition-shadow group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-4',
             item.slug === 'forex-trading-simulator' && 'bg-[#0c1220]',
@@ -48,7 +50,7 @@ function ProjectCard({ item, lang, viewCase, featured = false }: ProjectCardProp
               'object-contain'
             )}
           />
-        </div>
+        </MotionCover>
 
         <div className={cn('mt-5', editorial ? 'sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(18rem,0.62fr)] sm:gap-10' : 'flex flex-1 flex-col')}>
           <div>

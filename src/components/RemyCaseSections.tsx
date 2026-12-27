@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
 import type { CaseContent } from '@/config/cases';
+import { CaseMotion } from '@/components/CaseMotion';
+import remyMotion from '@/assets/remy-v2/remy-mobile-workflow.mp4';
+import remyPoster from '@/assets/remy-v2/remy-motion-poster.jpg';
 
 type Lang = 'ru' | 'en';
 const sizes = [[1882,917],[400,832],[1896,908],[400,832],[400,833],[400,832],[1903,919],[1893,874],[400,832]] as const;
@@ -61,6 +64,7 @@ export function RemyCaseSections({ lang, content, onOpen }: { lang: Lang; conten
       <ol className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6" aria-label={tr('Продуктовый цикл','Product loop')}>{[tr('Сбор','Capture'),tr('Организация','Organize'),tr('Планирование','Plan'),tr('Фокус','Focus'),tr('Выполнение','Complete'),tr('Итоги','Review')].map((step,i)=><li key={step} className={'rounded-lg border border-border px-3 py-4 text-center text-sm font-semibold '+(i===3?'bg-[#2563eb] text-white':'bg-muted/50')}><span className="mb-1 block text-xs opacity-70">{String(i+1).padStart(2,'0')}</span>{step}</li>)}</ol>
     </Chapter>
     <Chapter number="03" label={tr('Сбор и организация','Capture & organize')} title={tr('Записать сейчас. Уточнить при необходимости.','Capture now. Organize when it matters.')}>
+      <CaseMotion lang={lang} src={remyMotion} poster={remyPoster} duration="0:17" title={tr('Интерфейс в движении','The product in motion')} description={tr('Запись задачи, папка и приоритет, выбор следующего действия в Focus. Полный интерфейс с тестовыми данными.','Capture a task, assign its folder and priority, and send it to Focus. Full application interface with test data.')}/>
       <p className={body}>{tr('В Inbox достаточно названия задачи. Детали, дата, папка, приоритет и checklist раскрываются по необходимости. Progressive disclosure сохраняет расширенные возможности, не мешая быстрому действию. Голосовой интерфейс предлагает сценарий диктовки с редактируемым черновиком; доступность распознавания зависит от конфигурации.','Inbox starts with a task title. Details, dates, folders, priority and checklists appear when needed. Progressive disclosure keeps complexity available without blocking quick entry. The voice interface presents a dictation flow with an editable draft; recognition availability depends on configuration.')}</p>
       {duo(2,3)}<p className={caption}>{tr('Inbox на desktop и mobile: заполненное и пустое состояния.','Inbox on desktop and mobile: populated and empty states.')}</p>
       {phones([3,4,5])}
