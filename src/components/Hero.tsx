@@ -12,7 +12,6 @@ export function Hero() {
   const description = lang === 'ru'
     ? 'Помогаю стартапам создавать понятный UX, выстраивать дизайн-системы и доводить идеи до работающих решений.'
     : 'I help startups create clear UX, build design systems, and turn ideas into working products.';
-  const secondaryLink = 'inline-flex items-center gap-2 rounded-sm border-b border-foreground/30 py-1 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4';
   return (
     <section className="pb-8 pt-24 sm:pb-10 sm:pt-28">
       <div className="layout-shell grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-x-4 gap-y-4 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-x-7 lg:grid-cols-[11rem_minmax(0,1fr)_minmax(15rem,0.56fr)] lg:gap-x-8 lg:gap-y-3">
@@ -46,16 +45,20 @@ export function Hero() {
             {t.hero.locationStatus}
           </p>
         </div>
-        <div className="motion-intro motion-intro-last col-span-2 grid grid-cols-[max-content_max-content] items-center justify-start gap-x-5 gap-y-3 md:flex md:flex-wrap md:col-span-1 md:col-start-2 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:self-center lg:grid lg:grid-cols-[max-content_max-content] lg:gap-x-6 lg:gap-y-3 lg:justify-start">
-          <Button variant="default" size="lg" className="motion-cta group rounded-full px-5 col-span-2 justify-self-start lg:col-span-2 lg:justify-self-start" asChild>
-            <a href="#selected-work">
-              {t.hero.viewWork}
+        <div className="motion-intro motion-intro-last col-span-2 flex flex-wrap items-center gap-3 md:col-span-1 md:col-start-2 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <Button variant="default" size="lg" className="motion-cta group min-h-11 rounded-full px-5" asChild>
+            <a href="#contact">
+              {lang === 'ru' ? 'Связаться' : 'Contact'}
               <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" strokeWidth={2} aria-hidden="true" />
             </a>
           </Button>
-          <Link to={`/resume/${lang}`} className={secondaryLink}>{t.hero.resume}<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
-          <a href="#contact" className={secondaryLink}>{lang === 'ru' ? 'Связаться' : 'Contact'}<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
-          <p className="hidden basis-full items-center gap-1.5 text-xs leading-relaxed text-muted-foreground lg:col-span-2 lg:flex">
+          <Button variant="outline" size="lg" className="min-h-11 rounded-full border-muted-foreground/70 bg-transparent px-5 hover:border-primary" asChild>
+            <Link to={`/resume/${lang}`}>
+              {t.hero.resume}
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Button>
+          <p className="mt-1 hidden basis-full items-center gap-1.5 text-xs leading-relaxed text-muted-foreground lg:flex">
             <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {t.hero.locationStatus}
           </p>

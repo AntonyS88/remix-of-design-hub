@@ -20,7 +20,7 @@ const projectTypes: Record<string, { ru: string; en: string }> = {
   'igaming-game-search': { ru: 'Дизайн-концепция', en: 'Design concept' },
   remy: { ru: 'Собственный продукт', en: 'Independent Product' },
   nvc: { ru: 'B2B AI · 0→1 · до запуска', en: 'B2B AI · 0→1 · Pre-launch' },
-  workenglish: { ru: 'Публичная бета', en: 'Public Beta' },
+  workenglish: { ru: 'Собственный продукт', en: 'Independent Product' },
   'mobile-app-concept': { ru: 'Концепт Agentic UX', en: 'Agentic UX Concept' },
   'forex-trading-simulator': { ru: 'Редизайн продукта', en: 'Product Redesign' },
 };
