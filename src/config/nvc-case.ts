@@ -1,5 +1,5 @@
 import type { CaseStudy } from "./cases";
-import asset0 from "@/assets/nvc/cover.webp";
+import asset0 from "@/assets/nvc/cover-laptop.svg";
 import asset1 from "@/assets/nvc/gallery-00.webp";
 import asset2 from "@/assets/nvc/gallery-01.webp";
 import asset3 from "@/assets/nvc/gallery-02.webp";

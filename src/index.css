@@ -20,8 +20,8 @@
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 10%;
 
-    /* Primary - Violet/Indigo accent */
-    --primary: 258 70% 55%;
+    /* Primary - deep sea teal */
+    --primary: 175 79% 24%;
     --primary-foreground: 0 0% 100%;
 
     /* Secondary - Soft gray (filled, no outline) */
@@ -30,11 +30,11 @@
 
     /* Muted */
     --muted: 240 10% 92%;
-    --muted-foreground: 240 5% 45%;
+    --muted-foreground: 240 5% 40%;
 
-    /* Accent - Light violet */
-    --accent: 258 60% 96%;
-    --accent-foreground: 258 70% 45%;
+    /* Accent - pale sea teal */
+    --accent: 172 46% 94%;
+    --accent-foreground: 176 75% 23%;
 
     /* Destructive */
     --destructive: 0 84% 60%;
@@ -43,7 +43,7 @@
     /* Borders & inputs - very subtle */
     --border: 240 10% 92%;
     --input: 240 10% 92%;
-    --ring: 258 70% 55%;
+    --ring: 175 79% 24%;
 
     --radius: 0.75rem;
     --radius-lg: 1rem;
@@ -54,15 +54,15 @@
     --section-space: clamp(6rem, 10vw, 9rem);
 
     /* Gradient colors - soft in light mode */
-    --gradient-1: 258 60% 92%;
-    --gradient-2: 290 40% 94%;
+    --gradient-1: 172 42% 91%;
+    --gradient-2: 185 33% 93%;
     --gradient-3: 220 50% 94%;
-    --gradient-4: 258 30% 96%;
+    --gradient-4: 178 23% 96%;
 
     /* Skill slot */
     --skill-bg: 0 0% 100%;
-    --skill-border: 258 40% 88%;
-    --skill-hover: 258 70% 55%;
+    --skill-border: 175 32% 84%;
+    --skill-hover: 175 79% 24%;
 
     /* Sidebar (keeping for shadcn compat) */
     --sidebar-background: 0 0% 98%;
@@ -72,7 +72,7 @@
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 258 70% 55%;
+    --sidebar-ring: 175 79% 24%;
   }
 
   /* Dark Theme (Default) - Premium Dark */
@@ -89,9 +89,9 @@
     --popover: 228 18% 11%;
     --popover-foreground: 220 15% 92%;
 
-    /* Primary - Vibrant violet */
-    --primary: 258 75% 62%;
-    --primary-foreground: 0 0% 100%;
+    /* Primary - luminous sea teal */
+    --primary: 174 52% 55%;
+    --primary-foreground: 186 52% 11%;
 
     /* Secondary - Filled surface (no outline) */
     --secondary: 228 15% 16%;
@@ -99,11 +99,11 @@
 
     /* Muted */
     --muted: 228 12% 18%;
-    --muted-foreground: 220 8% 55%;
+    --muted-foreground: 220 9% 66%;
 
     /* Accent */
-    --accent: 258 45% 22%;
-    --accent-foreground: 258 70% 78%;
+    --accent: 177 35% 17%;
+    --accent-foreground: 174 55% 77%;
 
     /* Destructive */
     --destructive: 0 62% 50%;
@@ -112,28 +112,28 @@
     /* Borders - extremely subtle */
     --border: 228 12% 16%;
     --input: 228 12% 16%;
-    --ring: 258 75% 62%;
+    --ring: 174 52% 55%;
 
-    /* Gradient colors - rich dark violet/blue/magenta */
-    --gradient-1: 258 70% 25%;
-    --gradient-2: 280 50% 20%;
+    /* Gradient colors - deep teal and blue */
+    --gradient-1: 175 54% 22%;
+    --gradient-2: 189 36% 19%;
     --gradient-3: 220 60% 22%;
-    --gradient-4: 300 40% 18%;
+    --gradient-4: 173 28% 16%;
 
     /* Skill slot */
     --skill-bg: 228 15% 13%;
-    --skill-border: 258 40% 30%;
-    --skill-hover: 258 75% 62%;
+    --skill-border: 175 35% 30%;
+    --skill-hover: 174 52% 55%;
 
     /* Sidebar */
     --sidebar-background: 228 20% 8%;
     --sidebar-foreground: 220 15% 92%;
-    --sidebar-primary: 258 75% 62%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary: 174 52% 55%;
+    --sidebar-primary-foreground: 186 52% 11%;
     --sidebar-accent: 228 12% 15%;
     --sidebar-accent-foreground: 220 15% 92%;
     --sidebar-border: 228 12% 16%;
-    --sidebar-ring: 258 75% 62%;
+    --sidebar-ring: 174 52% 55%;
   }
 }
 
@@ -385,7 +385,7 @@
 
   .gradient-text {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(290 60% 55%));
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent-foreground)));
   }
 }
 

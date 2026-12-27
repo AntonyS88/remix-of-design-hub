@@ -54,7 +54,7 @@ function ShotCard({ shot, index }: { shot: Shot; index: number }) {
       {/* Bottom gradient for legibility */}
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/65 via-black/20 to-transparent opacity-90 transition-opacity duration-300" />
 
-      {/* Hover violet tint */}
+      {/* Hover accent tint */}
       <div className="absolute inset-0 bg-primary/0 transition-colors duration-300 group-hover:bg-primary/10" />
 
       {/* Title + arrow */}

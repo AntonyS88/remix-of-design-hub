@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/hooks/useLanguage';
 import { Button } from '@/components/ui/button';
-import avatarImage from '@/assets/avatar-retouched.jpg';
+import avatarImage from '@/assets/avatar-eye-corrected.jpg';
 
 const buildStages = ['IDEA', 'DESIGN', 'BUILD', 'SHIP'] as const;
 
