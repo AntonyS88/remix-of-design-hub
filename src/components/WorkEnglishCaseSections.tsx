@@ -1,3 +1,6 @@
+import { CaseMotion } from '@/components/CaseMotion';
+import weenMotion from '@/assets/workenglish-v2/ween-mobile.mp4';
+import weenPoster from '@/assets/workenglish-v2/ween-motion-poster.jpg';
 import type { ReactNode } from 'react';
 import type { CaseContent } from '@/config/cases';
 
@@ -34,6 +37,7 @@ export function WorkEnglishCaseSections({lang,content,onOpen}:{lang:'ru'|'en';co
       <p className={body+' mt-5'}>{tr('Цикл задаёт направление развития учебного движка. Текущая версия использует часть сигналов; полноценная персонализация и разговорная практика требуют дальнейшей проверки.','The loop defines the learning-engine direction. The current version uses a subset of signals; full personalization and speaking practice require further validation.')}</p>
     </Chapter>
     <Chapter number="03" label={tr('Ежедневная практика','Daily practice')} title={tr('Короткое занятие и понятный выбор следующего действия.','Short sessions and a clear next action.')}>
+      <CaseMotion lang={lang} src={weenMotion} poster={weenPoster} duration="0:19" vertical title={tr('Учебный маршрут в движении','Learning in motion')} description={tr('Выбор профессии, аудирование, объяснение ошибки, фразы и прогресс. Реальные мобильные экраны We:En.','Profession selection, listening, feedback, phrases and progress. Real We:En mobile screens.')}/>
       <p className={body}>{tr('Экран «Сегодня» объединяет ежедневный Sprint, недельную цель и дополнительные занятия. В новой версии светлая и тёмная темы сохраняют единую навигацию и иерархию.','Today combines the daily Sprint, weekly goal and additional practice. The new light and dark themes share the same navigation and hierarchy.')}</p>
       <div className={stage+' grid items-center gap-7 md:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]'}>{shot(1)}{shot(11,true)}</div>
       <p className={body+' mt-6'}>{tr('Практика разделяет быстрые задания, тренировки отдельных навыков и повседневные ситуации.','Practice separates quick exercises, targeted skills and everyday situations.')}</p>
