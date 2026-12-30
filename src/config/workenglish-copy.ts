@@ -13,7 +13,7 @@ export const workEnglishCopy = {
       "Проверка готовности к более сложным задачам"
     ],
     "solution": "Маршрут подбирается по профессии, текущему уровню и цели. Пользователь тренирует рабочие диалоги, переписку и собеседования, а затем возвращается к ошибкам и изученным выражениям.",
-    "outcome": "Запущен работающий веб-продукт (PWA) для профессионального английского: персональные программы, отраслевые уроки, практические диалоги, обратная связь и повторение. Следующий этап — проверить перенос знаний в реальные рабочие ситуации с внешними пользователями."
+    "outcome": "Запущен работающий веб-продукт (PWA) для профессионального английского: персональные программы, отраслевые уроки, практические диалоги, обратная связь и повторение. Первые пользователи проходят уроки и положительно оценивают удобство обучения. Следующий этап — измерять перенос навыков в новые рабочие ситуации."
   },
   "en": {
     "title": "We:En — English for work",
@@ -29,6 +29,6 @@ export const workEnglishCopy = {
       "Check readiness for more challenging tasks"
     ],
     "solution": "Learning routes are tailored to profession, current level and goals. Learners practice workplace conversations, messages and interviews, then revisit mistakes and useful expressions.",
-    "outcome": "A live web/PWA product for professional English offers personalized routes, industry-specific lessons, practical dialogue, feedback and review. Next, validate whether learners transfer these skills to real workplace situations."
+    "outcome": "A live web/PWA product for professional English offers personalized routes, industry-specific lessons, practical dialogue, feedback and review. Early users complete lessons and report that the product is easy to use. Next, measure whether they transfer their skills to new workplace situations."
   }
 } as const;

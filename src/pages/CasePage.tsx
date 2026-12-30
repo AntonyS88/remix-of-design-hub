@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-re
 import { useLanguage } from '@/hooks/useLanguage';
 import { caseTransitionName, usePortfolioTransition } from '@/hooks/usePortfolioTransition';
 import { cases, getCaseBySlug } from '@/config/cases';
+import { caseBriefs } from '@/config/case-briefs';
 import workEnglishMobile from '@/assets/workenglish-v2/cover-phone-latest.webp';
 import { WorkEnglishCaseSections } from '@/components/WorkEnglishCaseSections';
 import { siteConfig } from '@/config/site.config';
@@ -226,6 +227,7 @@ export default function CasePage() {
   }
 
   const content = caseData.content[lang];
+  const brief = caseBriefs[caseData.slug]?.[lang];
   const lightboxLabels: LightboxLabels = lang === 'ru'
     ? {
         close: 'Закрыть галерею',
@@ -303,27 +305,25 @@ export default function CasePage() {
             {t.casePage.back}
           </Link>
 
-          <header className="mt-10 grid gap-8 sm:mt-12 lg:grid-cols-12 lg:items-start lg:gap-x-6">
+          <header className={cn("grid gap-5 lg:grid-cols-12 lg:items-start lg:gap-x-6", brief ? "mt-6 sm:mt-8" : "mt-10 sm:mt-12")}>
             <div className="lg:col-span-7">
-              <p className="eyebrow mb-5">
+              <p className={cn("eyebrow", brief ? "mb-3" : "mb-5")}>
                 {caseData.tags.join(' · ')}
               </p>
-              <h1 className="max-w-5xl text-[clamp(2.15rem,6.2vw,5.75rem)] font-bold leading-[1.02] tracking-[-0.055em] text-foreground sm:leading-[0.94]">
+              <h1 className={cn("max-w-5xl font-bold leading-[1.04] tracking-[-0.045em] text-foreground", brief ? "text-[clamp(1.9rem,4.15vw,3.7rem)] !leading-[1.05]" : "text-[clamp(2.15rem,6.2vw,5.75rem)] sm:leading-[0.94]")}>
                 {content.hero.title}
               </h1>
             </div>
 
-            <div className="border-t border-border/70 pt-5 lg:col-span-4 lg:col-start-9 lg:mt-7">
+            <div className={cn("border-t border-border/70 pt-4 lg:col-span-4 lg:col-start-9", brief ? "lg:mt-1" : "lg:mt-7")}>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-medium text-foreground">
                 <span>{content.hero.role}</span>
                 <span aria-hidden="true" className="text-muted-foreground">·</span>
                 <span>{content.hero.period}</span>
               </div>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-                {content.hero.outcome}
-              </p>
+              {!brief && <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">{content.hero.outcome}</p>}
               {caseData.projectUrl && caseData.projectCta && (
-                <Button variant="outline" size="lg" className="group mt-6 rounded-full px-6" asChild>
+                <Button variant="outline" size="lg" className={cn("group rounded-full px-6", brief ? "mt-3" : "mt-6")} asChild>
                   <a href={caseData.projectUrl} target="_blank" rel="noopener noreferrer">
                     {caseData.projectCta[lang]}
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} />
@@ -333,7 +333,18 @@ export default function CasePage() {
             </div>
           </header>
 
-          <figure style={{viewTransitionName: caseTransitionName(caseData.slug)}} className={cn("mt-10 overflow-hidden rounded-[var(--radius-visual)] bg-muted sm:mt-14", caseData.slug === 'workenglish' && "portrait-case-cover aspect-[750/950] sm:aspect-[16/9]", caseData.slug === 'remy' && 'portrait-case-cover aspect-[750/950] sm:aspect-[16/9]')}>
+          {brief && (
+            <dl data-case-summary className="mt-6 grid gap-4 border-y border-border/70 py-5 sm:mt-8 sm:grid-cols-3 sm:gap-8 sm:py-6">
+              {brief.map((value, index) => (
+                <div key={index} className="min-w-0">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.09em] text-muted-foreground">{(lang === 'ru' ? ['Задача', 'Мой вклад', 'Результат'] : ['Problem', 'My contribution', 'Outcome'])[index]}</dt>
+                  <dd className="mt-1.5 text-sm leading-relaxed text-foreground sm:text-base">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <figure style={{viewTransitionName: caseTransitionName(caseData.slug)}} className={cn("overflow-hidden rounded-[var(--radius-visual)] bg-muted", brief ? "mt-6 sm:mt-8" : "mt-10 sm:mt-14", caseData.slug === 'workenglish' && "portrait-case-cover aspect-[750/950] sm:aspect-[16/9]", caseData.slug === 'remy' && 'portrait-case-cover aspect-[750/950] sm:aspect-[16/9]')}>
             <picture>
             {caseData.slug === 'remy' && <source media="(max-width: 639px)" srcSet={remyMobileCover} width={750} height={950} />}
             {caseData.slug === 'workenglish' && <source media="(max-width: 639px)" srcSet={workEnglishMobile} width={750} height={950} />}
@@ -347,7 +358,7 @@ export default function CasePage() {
             </picture>
           </figure>
 
-          <div className="mt-16 sm:mt-20">
+          <div className={brief ? "mt-8 sm:mt-12" : "mt-16 sm:mt-20"}>
             {caseData.slug === 'igaming-game-search' ? <IgamingCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'remy' ? <RemyCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'workenglish' ? <WorkEnglishCaseSections lang={lang} content={content} onOpen={openLightbox} /> : caseData.slug === 'nvc' ? <NvcCaseSections lang={lang} content={content} onOpen={openLightbox} /> : <>
             <EditorialSection index="00" title={lang === 'ru' ? 'О проекте' : 'Project overview'}>
               <dl className="mt-8 grid grid-cols-2 gap-6 text-sm sm:grid-cols-3">

@@ -37,7 +37,7 @@ const ru: CaseContent = {
   process:['Разобрать условия и отделить факты от гипотез.','Сравнить поисковые интерфейсы и опубликованные исследования.','Сформировать пользовательские сценарии и альтернативные состояния.','Проверить структуру в вайрфреймах.','Собрать финальный дизайн и UI-kit.'],
   solution:'Единый вход в поиск, варианты с историей и без неё, уточнение намерения, фильтры и восстановление после ошибок.',
   uiDetails:'Типографика, базовые палитры и семантические цветовые роли; семейства компонентов поля поиска, подсказок, фильтров, истории, кнопок и состояний обратной связи.',
-  outcome:'Мобильная концепция поиска, карта сценариев, вайрфреймы и связанный UI-kit в Figma. Дизайн закрывает основные ситуации из тестового задания. Фактические метрики после внедрения не измерялись.',
+  outcome:'Мобильная концепция поиска, карта сценариев, вайрфреймы и связанный UI-kit в Figma. Дизайн закрывает основные ситуации из тестового задания, от входа в поиск до выбора игры и восстановления после ошибки.',
   tools:['Figma','Product Research','UX/UI','Design System'], gallery:igamingGallery, galleryCaptions:captions.ru
 };
 const en: CaseContent = {
@@ -47,7 +47,7 @@ const en: CaseContent = {
   process:['Separate supplied facts from hypotheses.','Review search interfaces and published research.','Define user flows and alternative states.','Explore structure in wireframes.','Build the final designs and UI kit.'],
   solution:'A single search entry, first-time and returning-user states, query refinement, filters and error recovery.',
   uiDetails:'Typography, primitive palettes and semantic color roles; component families for search fields, suggestions, filters, history, buttons and feedback states.',
-  outcome:'A mobile search concept, scenario map, wireframes and a related Figma UI kit. The design addresses the core situations in the brief. No measured post-release results are available.',
+  outcome:'A mobile search concept, scenario map, wireframes and a related Figma UI kit. The design addresses the core situations in the brief, from entering search to game selection and error recovery.',
   tools:['Figma','Product Research','UX/UI','Design System'], gallery:igamingGallery, galleryCaptions:captions.en
 };
 export const igamingCase: CaseStudy = {

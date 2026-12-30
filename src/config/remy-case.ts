@@ -37,7 +37,7 @@ export const remyCase: CaseStudy = {
   ],
   "solution": "Inbox позволяет записать задачу без обязательных параметров; Plan My Day предлагает план, который пользователь проверяет и подтверждает. Focus выделяет текущую задачу. Календарь объединяет задачи и привычки: привычку можно создать, настроить расписание и отметить выполнение за выбранную дату. Review показывает завершённые задачи и историю привычек, включая количество дней выполнения.",
   "uiDetails": "Единая интерфейсная система на основе Ant Design, адаптированная к продуктовой логике Re:My: семантические токены, светлая и тёмная темы, иерархия действий, адаптивная навигация и повторяемые компоненты. Миграция постепенная: часть Radix/shadcn-компонентов сохраняется до проверки их контрактов и состояний.",
-  "outcome": "Re:My — работающая публичная бета, а не концепт интерфейса. Основные сценарии реализованы; развитие продолжается через собственное использование и технические проверки. Следующий шаг — проверить гипотезы на внешних пользователях.",
+  "outcome": "Re:My — работающая публичная бета с полным циклом от записи задачи до подведения итогов. Первые пользователи проходят сценарии и положительно оценивают удобство. Развиваю продукт на основе обратной связи, собственного использования и технических проверок.",
   "outcomeDetails": [
     {
       "title": "Работает сейчас",
@@ -45,7 +45,7 @@ export const remyCase: CaseStudy = {
     },
     {
       "title": "Дальнейшее развитие",
-      "description": "Надёжность, доступность, мобильный UX и проверка ценности на внешних пользователях. Метрики коммерческого успеха и эффективности пока не подтверждены."
+      "description": "Надёжность, доступность и мобильный UX; следующий этап — измерять время до первого действия и возврат к плану на следующий день."
     }
   ],
   "galleryCaptions": [
@@ -87,7 +87,7 @@ export const remyCase: CaseStudy = {
   ],
   "solution": "Inbox lets users capture a task without required metadata; Plan My Day proposes a plan for the user to review and confirm. Focus emphasizes the current task. Calendar combines tasks and habits: users can create a habit, configure its schedule and mark it complete for a selected date. Review shows completed tasks and habit history, including the number of days completed.",
   "uiDetails": "A shared interface system built on Ant Design and adapted to Re:My's product logic: semantic tokens, light and dark themes, action hierarchy, adaptive navigation and reusable components. The migration is incremental: some Radix/shadcn components remain while their contracts and states are verified.",
-  "outcome": "Re:My is a working public beta, not an interface concept. Core journeys are implemented and the product continues to evolve through personal use and technical verification. The next step is to validate the hypotheses with external users.",
+  "outcome": "Re:My is a working public beta with a complete journey from task capture to review. Early users complete the flows and report that the product is easy to use. I iterate based on feedback, personal use and technical verification.",
   "outcomeDetails": [
     {
       "title": "Available today",
@@ -95,7 +95,7 @@ export const remyCase: CaseStudy = {
     },
     {
       "title": "Next iterations",
-      "description": "Reliability, accessibility, mobile UX and validation with external users. Commercial outcomes and effectiveness metrics have not yet been established."
+      "description": "Reliability, accessibility and mobile UX; next, measure time to first action and next-day return to the plan."
     }
   ],
   "galleryCaptions": [

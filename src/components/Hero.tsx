@@ -7,8 +7,8 @@ import avatarImage from '@/assets/avatar-portrait-2026.jpg';
 export function Hero() {
   const { t, lang } = useLanguage();
   const headline = lang === 'ru'
-    ? 'Проектирую и запускаю цифровые продукты'
-    : 'I design and launch digital products';
+    ? 'Создаю SaaS и AI‑продукты с нуля'
+    : 'I build SaaS and AI products from zero to one';
   const description = lang === 'ru'
     ? 'Соединяю продуктовый дизайн и AI-разработку, чтобы превращать идеи в реальные продукты.'
     : 'I combine product design and AI-assisted development to turn ideas into real products.';
@@ -40,6 +40,7 @@ export function Hero() {
           <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-base xl:text-lg">
             {description}
           </p>
+          <p className="mt-3 text-sm font-medium text-foreground" data-hero-proof>{lang === 'ru' ? '4+ года в дизайне · 2 собственных продукта в проде' : '4+ years in design · 2 independent products live'}</p>
           <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground md:hidden">
             <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {t.hero.locationStatus}

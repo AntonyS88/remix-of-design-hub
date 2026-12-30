@@ -37,20 +37,8 @@ export function IgamingCaseSections({lang,content,onOpen}:{lang:Lang;content:Cas
       <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-8">{[['5 000+',tr('игр в каталоге','games in the catalog')],['80+',tr('провайдеров','providers')],['40%',tr('сессий без запуска','sessions without a launch')]].map(([n,label])=><div key={n} className="border-t border-border pt-4"><p className="text-[clamp(1.6rem,4.2vw,3.8rem)] font-semibold tracking-tight text-primary">{n}</p><p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">{label}</p></div>)}</div>
       <p className="mt-4 text-sm text-muted-foreground">{tr('Цифры из исходного задания, не результаты работы и не независимо проверенные производственные данные.','Figures from the supplied exercise, not outcomes of my work or independently verified production data.')}</p>
       <p className={body+' mt-8'}>{content.role}</p>
-    </Chapter>
-    <Chapter number="02" label={tr('Исследование','Research')} title={tr('От наблюдений к решениям','Turning observations into design decisions')}>
-      <p className={body}>{tr('Я разобрал условия задания, сравнил поисковые интерфейсы конкурентов (Jetton, Ace.game, Twin) и изучил опубликованный юзабилити-тест Paddy Power / Betfair. Отделил наблюдения, гипотезы и вопросы для проверки.','I broke down the brief, compared search interfaces (Jetton, Ace.game, Twin), and reviewed a published Paddy Power / Betfair usability study. I kept observations, hypotheses and questions for validation separate.')}</p>
-      {shot(16)}
-      {points([[tr('Заметный вход','Visible entry'),tr('В исследованном варианте 5 из 5 участников выбрали верхнее поле. Это аргумент за заметный вход, а не доказательство эффективности новой модалки.','In the reviewed variant, all five participants chose the top field. This supports a visible entry, not the effectiveness of the new modal.')],[tr('Разные намерения','Different intents'),tr('Категории и провайдеры — отдельные сущности; фильтры помогают уточнить запрос.','Categories and providers are distinct entities; filters help narrow a query.')],[tr('История и восстановление','History and recovery'),tr('Недавние запросы и игры — разные способы вернуться к знакомому контенту.','Recent queries and recently played games are different paths back to familiar content.')]])}
-      {shot(17)}
-      <p className="mt-4 text-sm text-muted-foreground">{tr('Вторичный анализ внешнего исследования 2019 года, не собственные интервью или пользовательские тесты. Наблюдения по конкурентам основаны на доступных скриншотах.','Secondary analysis of an external 2019 study, not my own interviews or user tests. Competitor observations are based on available screenshots.')}</p>
-    </Chapter>
-    <Chapter number="03" label={tr('Сценарии','User flow')} title={tr('Одна точка входа. Несколько способов поиска.','One entry point. Multiple ways to search.')}>
-      <p className={body}>{tr('Единый путь: открыть поиск, выбрать сценарий с историей или без неё, ввести запрос либо уточнить условия. Если совпадений нет — предложить корректировку или возврат к фильтрам.','A single flow: open search, enter a new or returning-user state, type a query or narrow criteria. If no match exists, offer a correction or a return to filters.')}</p>
-      <div className="mx-auto max-w-[920px]">{shot(18)}</div>{shot(19)}
-    </Chapter>
-    <Chapter number="04" label={tr('Финальный дизайн','Final design')} title={tr('Поиск без потери контекста','Search without losing context')}>
-      <figure className="mb-12 sm:mb-16">
+      <p className={body+' mt-5'}>{tr('Решение: один вход в поиск, уточнение по категории и провайдеру, подсказки и выход из пустой выдачи. Ниже — демонстрация готового дизайна, а не работающего сервиса.','The design replaces a basic search field with one entry point, category and provider refinement, suggestions, and recovery from empty results. The preview shows the finished design, not a live service.')}</p>
+      <figure className="mt-8 sm:mt-12">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
           <div>
             <p className="eyebrow mb-2">{tr('Демонстрация','Motion preview')}</p>
@@ -67,6 +55,19 @@ export function IgamingCaseSections({lang,content,onOpen}:{lang:Lang;content:Cas
           <a href={motionVideo} target="_blank" rel="noopener noreferrer" className="shrink-0 underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{tr('Открыть видео','Open video')}</a>
         </figcaption>
       </figure>
+    </Chapter>
+    <Chapter number="02" label={tr('Исследование','Research')} title={tr('Что показал анализ и как это повлияло на дизайн','How research informed the design')}>
+      <p className={body}>{tr('Я разобрал условия задания, сравнил поисковые интерфейсы конкурентов (Jetton, Ace.game, Twin) и изучил опубликованный юзабилити-тест Paddy Power / Betfair. Отделил наблюдения, гипотезы и вопросы для проверки.','I broke down the brief, compared search interfaces (Jetton, Ace.game, Twin), and reviewed a published Paddy Power / Betfair usability study. I kept observations, hypotheses and questions for validation separate.')}</p>
+      {shot(16)}
+      {points([[tr('Заметный вход','Visible entry'),tr('Во внешнем тесте 5 из 5 участников выбрали верхнее поле. Поэтому оставил вход в поиск заметным в лобби. Эффект нового решения ещё нужно проверить.','In the external study, all five participants chose the top field. I kept the search entry visible in the lobby; the new design still needs validation.')],[tr('Разные намерения','Different intents'),tr('В брифе поиск по названию был лишь одним из сценариев. Поэтому добавил категории, провайдеров и уточняющие фильтры.','The brief described more than title search. I added categories, providers and filters to support those other intents.')],[tr('История и восстановление','History and recovery'),tr('Повторный запрос и открытие знакомой игры — разные задачи. Поэтому разделил историю запросов и недавно открытые игры.','Repeating a query and revisiting a known game are different tasks. I separated recent searches from recently opened games.')]])}
+      {shot(17)}
+      <p className="mt-4 text-sm text-muted-foreground">{tr('Вторичный анализ внешнего исследования 2019 года, не собственные интервью или пользовательские тесты. Наблюдения по конкурентам основаны на доступных скриншотах.','Secondary analysis of an external 2019 study, not my own interviews or user tests. Competitor observations are based on available screenshots.')}</p>
+    </Chapter>
+    <Chapter number="03" label={tr('Сценарии','User flow')} title={tr('Одна точка входа. Несколько способов поиска.','One entry point. Multiple ways to search.')}>
+      <p className={body}>{tr('Единый путь: открыть поиск, выбрать сценарий с историей или без неё, ввести запрос либо уточнить условия. Если совпадений нет — предложить корректировку или возврат к фильтрам.','A single flow: open search, enter a new or returning-user state, type a query or narrow criteria. If no match exists, offer a correction or a return to filters.')}</p>
+      <div className="mx-auto max-w-[920px]">{shot(18)}</div>{shot(19)}
+    </Chapter>
+    <Chapter number="04" label={tr('Финальный дизайн','Final design')} title={tr('Шесть ключевых сценариев поиска','Six key search scenarios')}>
       {groups.map((g,i)=><section key={g.indices[0]} className={i?'mt-12 sm:mt-16':''}><p className="eyebrow mb-2">{String.fromCharCode(65+i)} / {tr('Сценарий','Scenario')}</p><h3 className="mb-3 text-2xl font-semibold tracking-tight">{g.title}</h3><p className={body}>{g.copy}</p><div className={stage}>{g.indices.map(j=>shot(j,true))}</div></section>)}
     </Chapter>
     <Chapter number="05" label={tr('Система','Design system')} title={tr('Компоненты вместо разрозненных экранов','Components rather than disconnected screens')}>
@@ -75,6 +76,7 @@ export function IgamingCaseSections({lang,content,onOpen}:{lang:Lang;content:Cas
     </Chapter>
     <Chapter number="06" label={tr('Результат','Outcome')} title={tr('Что готово и как проверить эффект','What is complete and how to validate it')}>
       <p className={body}>{content.outcome}</p>
+      <p className={body+' mt-4'}>{tr('Основная метрика из задачи для проверки после внедрения: доля поисковых сессий, завершившихся запуском игры. Это цель измерения, не достигнутый результат.','Primary metric to validate after implementation: the share of search sessions that end in a game launch. This is a proposed measurement, not an achieved result.')}</p>
       {points([[tr('Выполнение задачи','Task completion'),tr('Проверить в прототипе: находят ли участники нужный объект и понимают ли доступные действия?','Test the prototype: can participants find the intended item and understand the available actions?')],[tr('Качество поиска','Search quality'),tr('После внедрения измерить пустую выдачу, повторные попытки, время до релевантного результата и ошибки.','After implementation, measure no-result rate, repeated searches, time to a relevant result and errors.')],[tr('Следующие шаги','Next steps'),tr('Проверить сценарии на прототипе, согласовать алгоритм поиска с разработчиками.','Validate the scenarios in a prototype and agree on search logic with engineers.')]])}
     </Chapter>
   </>;

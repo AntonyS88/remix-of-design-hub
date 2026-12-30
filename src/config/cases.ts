@@ -105,7 +105,7 @@ export const cases: CaseStudy[] = [
     summary: { ru: workEnglishCopy.ru.summary, en: workEnglishCopy.en.summary },
     content: {
       ru: {
-        hero: { title: workEnglishCopy.ru.title, role: 'Product Designer', period: '2026 · в разработке', outcome: "Собственный продукт для практики рабочего английского и профессионального общения." },
+        hero: { title: workEnglishCopy.ru.title, role: 'Product Designer', period: '2026 · публичная бета', outcome: "Собственный продукт для практики рабочего английского и профессионального общения." },
         problem: workEnglishCopy.ru.problem,
         role: workEnglishCopy.ru.role,
         process: [...workEnglishCopy.ru.process],
@@ -119,7 +119,7 @@ export const cases: CaseStudy[] = [
         galleryLayout: 'screens',
       },
       en: {
-        hero: { title: workEnglishCopy.en.title, role: 'Product Designer', period: '2026 · in progress', outcome: "An independent product for workplace English and professional communication." },
+        hero: { title: workEnglishCopy.en.title, role: 'Product Designer', period: '2026 · public beta', outcome: "An independent product for workplace English and professional communication." },
         problem: workEnglishCopy.en.problem,
         role: workEnglishCopy.en.role,
         process: [...workEnglishCopy.en.process],

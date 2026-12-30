@@ -7,6 +7,7 @@ import CasePage from '@/pages/CasePage';
 import ResumePage from '@/pages/ResumePage';
 import { BackToTop } from '@/components/BackToTop';
 import { cases } from '@/config/cases';
+import { caseBriefs } from '@/config/case-briefs';
 
 class Observer { observe() {} unobserve() {} disconnect() {} }
 beforeEach(() => {
@@ -41,6 +42,10 @@ describe('portfolio case journeys', () => {
         renderCase(slug, lang);
         const content = cases.find((item) => item.slug === slug)!.content[lang];
         expect(screen.getByRole('heading', { level: 1, name: content.hero.title })).toBeInTheDocument();
+        const brief = document.querySelector('[data-case-summary]')!;
+        expect(brief).toBeInTheDocument();
+        expect([...brief.querySelectorAll('dd')].map(item => item.textContent)).toEqual(caseBriefs[slug][lang]);
+        expect(brief.compareDocumentPosition(document.querySelector('main figure')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(screen.getByRole('navigation', { name: lang === 'ru' ? 'Следующий проект' : 'Next project' })).toBeInTheDocument();
         expect(screen.getAllByRole('button', { name: /.+/ }).length).toBeGreaterThan(1);
       });
@@ -105,12 +110,22 @@ describe('portfolio case journeys', () => {
   it('renders all NVC research and design materials in both locales', () => {
     for (const lang of ['en', 'ru'] as const) {
       const { unmount } = renderCase('nvc', lang);
-      const buttons = document.querySelectorAll<HTMLButtonElement>('[data-nvc-image]');
+      const data = cases.find(c => c.slug === 'nvc')!.content[lang];
+      const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-nvc-image]'));
       expect(buttons).toHaveLength(21);
-      for (const i of [0, 12, 20]) {
-        fireEvent.click(buttons[i]);
+      const indices = buttons.map(button => Number(button.getAttribute('data-nvc-image')));
+      expect([...indices].sort((a, b) => a - b)).toEqual(Array.from({ length: 21 }, (_, i) => i));
+      expect(indices.slice(0, 2)).toEqual([7, 8]);
+      for (const [position, button] of buttons.entries()) {
+        const i = indices[position];
+        expect(button).toHaveAttribute('aria-label', data.galleryCaptions![i]);
+        expect(button.querySelector('img')).toHaveAttribute('src', data.gallery[i]);
+      }
+      for (const i of [7, 8, 0, 12, 20]) {
+        const button = document.querySelector<HTMLButtonElement>(`[data-nvc-image="${i}"]`)!;
+        fireEvent.click(button);
         const dialog = screen.getByRole('dialog');
-        expect(dialog.querySelector('img')).toHaveAttribute('src', cases.find(c => c.slug === 'nvc')!.content[lang].gallery[i]);
+        expect(dialog.querySelector('img')).toHaveAttribute('src', data.gallery[i]);
         fireEvent.keyDown(document, { key: 'Escape' });
       }
       unmount();
